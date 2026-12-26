@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gangsters 1987 guide</title>
+<meta name="claude:search" content="The player's guide to Gangsters 1987: every system in the game explained by chapter, from crew, protection and drugs to police, courts, rival families and city life. A reader searches it or jumps between chapters. Newsprint pages with a contents column. Also: manual, handbook, wiki.">
+<meta name="description" content="How everything in Gangsters 1987 works: crew, business, drugs, fights, police, courts, rival families and the city.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Oswald:wght@500;600&family=Playfair+Display:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--paper:#efe7d4;--ink:#17110e;--sign:#f4b90f;--red:#a51c17;--rule:#17110e59}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{background:var(--sign);padding:18px max(4vw,20px) 34px}
+header a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+h1{font:600 clamp(40px,6vw,72px)/1.03 Oswald,"Arial Narrow",sans-serif;margin:14px 0 10px;max-width:16ch;text-wrap:balance}
+header p{margin:0;max-width:60ch}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(28px,5vw,80px);max-width:1240px;margin:auto;padding:36px 20px 90px}
+aside{scrollbar-width:thin;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto}
+label{display:block;font-weight:700;margin-bottom:6px}
+input{width:100%;height:46px;padding:0 12px;font:inherit;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:0}
+#hits{min-height:26px;margin:6px 0;font-size:15px}
+aside ul{list-style:none;margin:0;padding:0}
+aside li a{display:block;padding:7px 10px 7px 0;line-height:1.3;text-decoration:none;border-top:1px solid var(--rule)}
+aside .g{font:600 20px/1.2 Oswald,"Arial Narrow",sans-serif;padding:20px 0 7px}
+aside li a:hover{text-decoration:underline}
+aside li a[aria-current]{font-weight:700;color:var(--red)}
+article{border-top:4px double var(--ink);padding:22px 0 46px}
+article:first-child{border:0;padding-top:0}
+h2{font:900 clamp(34px,4.4vw,52px)/1.05 "Playfair Display",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+.sum{font-size:20px;line-height:1.45;margin:0 0 20px;max-width:58ch}
+h3{font:600 24px/1.2 Oswald,"Arial Narrow",sans-serif;margin:30px 0 8px}
+article p,article li{max-width:70ch}
+article p{margin:0 0 14px}
+article ul{margin:0 0 16px;padding-left:22px}
+article li{margin-bottom:6px}
+article li::marker{color:var(--red)}
+.scroll{overflow-x:auto;margin:6px 0 20px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:3px solid var(--ink)}
+.top{display:flex;gap:26px}
+.shot{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;margin:0 0 24px}
+.list{columns:2 300px;column-gap:44px;margin:0 0 18px;padding-left:44px}
+.list li{break-inside:avoid;padding-left:4px}
+.list li::marker{font-size:14px;font-variant-numeric:tabular-nums}
+.list .big{font-weight:700}
+.ord{font:500 22px/1.5 Oswald,"Arial Narrow",sans-serif}
+article .ord{max-width:none}
+.ord span{display:inline-block;margin-right:20px}
+td:last-child{font-variant-numeric:tabular-nums}
+mark{background:var(--sign);color:inherit}
+[hidden]{display:none}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}aside ul{max-height:260px;overflow:auto;border-bottom:3px solid var(--ink)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding-right:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="top"><a href="index.html">Gangsters 1987</a> <a href="features.html">Features</a></nav>
+  <h1>How the city works</h1>
+  <p>Everything in the game so far, chapter by chapter. It is still in development, so numbers can change.</p>
+</header>
+<div class="wrap">
+<aside>
+  <label for="q">Search the guide</label>
+  <input id="q" type="search" autocomplete="off" placeholder="witness, bail, lockup">
+  <div id="hits" role="status"></div>
+  <nav aria-label="Chapters"><ul>
+<!--NAV-->
+  </ul></nav>
+</aside>
+<main>
+<!--BODY-->
+</main>
+</div>
+<script>
+{
+const q=document.getElementById('q'),hits=document.getElementById('hits');
+const arts=[...document.querySelectorAll('article')],links=new Map([...document.querySelectorAll('aside li a')].map(a=>[a.hash.slice(1),a]));
+const secs=arts.map(a=>({a,name:a.querySelector('h2').textContent.toLowerCase(),parts:[...a.querySelectorAll('section')].map(s=>[s,s.textContent.toLowerCase()])}));
+const paint=()=>{
+  const w=q.value.trim().toLowerCase();let n=0;
+  if(self.CSS?.highlights)CSS.highlights.delete('hit');
+  const ranges=[];
+  for(const {a,name,parts} of secs){
+    let any=false;const whole=w&&name.includes(w);
+    for(const [s,t] of parts){const ok=!w||whole||t.includes(w);s.hidden=!ok;if(ok){any=true;n++}
+      if(w&&ok&&self.Highlight){const tw=document.createTreeWalker(s,4);let x;while(x=tw.nextNode()){const l=x.data.toLowerCase();let i=-1;while((i=l.indexOf(w,i+1))>=0){const r=new Range;r.setStart(x,i);r.setEnd(x,i+w.length);ranges.push(r)}}}}
+    a.hidden=!any;for(const g of document.querySelectorAll('aside .g'))g.hidden=!!w;links.get(a.id).parentElement.hidden=!any}
+  if(ranges.length)CSS.highlights.set('hit',new Highlight(...ranges));
+  hits.textContent=!w?'':n?`${n} ${n===1?'section':'sections'} found`:'Nothing found. Try one word.';
+};
+q.addEventListener('input',paint);
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){for(const l of links.values())l.removeAttribute('aria-current');links.get(e.target.id).setAttribute('aria-current','true')}},{rootMargin:'-20% 0px -75% 0px'});
+arts.forEach(a=>io.observe(a));
+}
+</script>
+<style>::highlight(hit){background:#f4b90f}</style>
+</body>
+</html>

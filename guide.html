@@ -18,7 +18,7 @@ a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 header{background:var(--sign);padding:18px max(4vw,20px) 34px}
 header a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-h1{font:600 clamp(40px,6vw,72px)/1.03 Oswald,"Arial Narrow",sans-serif;margin:14px 0 10px;max-width:16ch}
+h1{font:600 clamp(40px,6vw,72px)/1.03 Oswald,"Arial Narrow",sans-serif;margin:14px 0 10px;max-width:16ch;text-wrap:balance}
 header p{margin:0;max-width:60ch}
 .wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(28px,5vw,80px);max-width:1240px;margin:auto;padding:36px 20px 90px}
 aside{scrollbar-width:thin;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto}
@@ -44,6 +44,16 @@ article li::marker{color:var(--red)}
 table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
 th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule)}
 th{border-bottom:3px solid var(--ink)}
+.top{display:flex;gap:26px}
+.shot{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;margin:0 0 24px}
+.list{columns:2 300px;column-gap:44px;margin:0 0 18px;padding-left:44px}
+.list li{break-inside:avoid;padding-left:4px}
+.list li::marker{font-size:14px;font-variant-numeric:tabular-nums}
+.list .big{font-weight:700}
+.ord{font:500 22px/1.5 Oswald,"Arial Narrow",sans-serif}
+article .ord{max-width:none}
+.ord span{display:inline-block;margin-right:20px}
+td:last-child{font-variant-numeric:tabular-nums}
 mark{background:var(--sign);color:inherit}
 [hidden]{display:none}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}aside ul{max-height:260px;overflow:auto;border-bottom:3px solid var(--ink)}}
@@ -53,7 +63,7 @@ mark{background:var(--sign);color:inherit}
 </head>
 <body>
 <header>
-  <a href="index.html">Back to Gangsters 1987</a>
+  <nav class="top"><a href="index.html">Gangsters 1987</a> <a href="features.html">Features</a></nav>
   <h1>How the city works</h1>
   <p>Everything in the game so far, chapter by chapter. It is still in development, so numbers can change.</p>
 </header>
