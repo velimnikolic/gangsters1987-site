@@ -32,10 +32,10 @@ layout();
 const lamp=$('.lamp');
 if(!still)$('#drugs').addEventListener('pointermove',e=>{lamp.style.setProperty('--mx',(e.clientX-innerWidth/2)*.35+'px');lamp.style.setProperty('--my',(e.clientY-innerHeight/2)*.35+'px')},{passive:true});
 
-/* clips play only while they are on screen; faces load early so the flip has no gaps */
+/* clips play only while they are on screen; scene pictures load right after the page */
 const watch=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on&&!still)v.play().catch(()=>{});else v.pause()}),{rootMargin:'15%'});
 $$('video').forEach(v=>watch.observe(v));
-addEventListener('load',()=>faces.forEach(f=>f.loading='eager'));
+addEventListener('load',()=>$$('img').forEach(i=>i.loading='eager'));
 
 /* telex, with lines from the game */
 const wire=JSON.parse($('#wire').textContent),out=$('#telex');let w=0;

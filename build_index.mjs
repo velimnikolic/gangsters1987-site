@@ -75,7 +75,7 @@ ${scenes.join('\n')}
 </main>
 <footer><span>Gangsters 1987, by mp3productions</span><span>All pictures are from the game in development.</span></footer>
 <script type="application/json" id="wire">${JSON.stringify(telex)}</script>
-<script src="site.js?5"></script>
+<script src="site.js?6"></script>
 </body>
 </html>
 `);
