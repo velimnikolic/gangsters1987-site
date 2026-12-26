@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gangsters 1987</title>
+<meta name="claude:search" content="Website of Gangsters 1987, a single-player crime family simulation set in a border city, with some RTS and RPG. A visitor scrolls and one bullet flies down the whole page, through a crowd, a row of shops, the turf map and a newspaper. Lists the game's systems and links to the full guide. Also: game landing page, mafia strategy game.">
+<meta name="description" content="A single-player simulation of a crime family and the border city that has to put up with it. In development for Windows and macOS.">
+<link rel="canonical" href="https://gangsters1987.com/">
+<meta property="og:url" content="https://gangsters1987.com/">
+<meta property="og:title" content="Gangsters 1987">
+<meta property="og:description" content="A single-player simulation of a crime family and the border city that has to put up with it.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://gangsters1987.com/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Oswald:wght@500;600&family=Playfair+Display:wght@700;900&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<svg id="flight" aria-hidden="true"><path id="trail"/></svg>
+<div id="round" aria-hidden="true"><svg viewBox="0 0 60 20"><defs><linearGradient id="cu" x2="0" y2="1"><stop stop-color="#8d4a26"/><stop offset=".35" stop-color="#ffcf9f"/><stop offset=".6" stop-color="#c8743f"/><stop offset="1" stop-color="#5a2a13"/></linearGradient></defs><path fill="url(#cu)" d="M1 2h32c13 0 22 4 26 8-4 4-13 8-26 8H1z"/><path fill="#5a2a13" opacity=".6" d="M9 2h2v16H9z"/></svg></div>
+
+<header class="hero" id="top">
+  <div class="stage">
+    <img src="img/hero.jpg" width="2200" height="942" alt="A night shootout in front of a row of shops. Two men are down and others are running." fetchpriority="high">
+    <i class="flash" style="left:73.2%;top:30.2%"></i><i class="flash b" style="left:18.6%;top:60%"></i>
+  </div>
+  <nav aria-label="Main"><a href="#city">City</a><a href="#business">Business</a><a href="#orders">Orders</a><a href="#papers">Papers</a><a href="#everything">Everything</a><a href="guide.html"><b>Guide</b></a></nav>
+  <div class="say">
+    <h1><img id="muzzle" src="img/logo.png" width="1100" height="261" alt="Gangsters 1987"></h1>
+    <p>A single-player simulation of a crime family and the border city that has to put up with it.</p>
+    <div class="row"><a class="btn" href="https://mp3productions.itch.io/gangsters-1987">Follow on itch.io</a><a class="btn line" href="guide.html">Read the guide</a></div>
+    <small>In development for Windows and macOS. There is nothing to download yet.</small>
+  </div>
+</header>
+
+<main>
+<section class="city" id="city" aria-labelledby="ch">
+  <canvas id="crowd" aria-hidden="true"></canvas>
+  <div class="over">
+    <p class="num" id="num">80,000</p>
+    <h2 id="ch">people live here at most, and one of them saw you</h2>
+    <p>Residents have homes, jobs, errands and relatives. When a gun goes off they run, and the one who got a good look is the one the police want to talk to.</p>
+    <p class="tap">Click the street to fire a shot.</p>
+  </div>
+  <i class="hit" data-hit data-x=".7" hidden></i>
+</section>
+
+<section class="shops" id="business" aria-labelledby="bh">
+  <div class="pin">
+    <h2 id="bh">The family business</h2>
+    <div class="track" id="track"></div>
+    <div class="kerb"></div>
+  </div>
+</section>
+
+<section class="zoom" id="orders" aria-labelledby="oh">
+  <div class="pin">
+    <video id="film" src="img/street.mp4" poster="img/street.jpg" muted loop playsinline preload="metadata" aria-label="Gameplay: a man walks up to a shop and its owner gets a beating on the pavement."></video>
+    <img id="map" src="img/map.jpg" width="2000" height="806" alt="The turf map, with Downtown and the port written across the blocks.">
+    <div class="cap one"><h2 id="oh">Give the order on the map</h2><p>Pick the men, the door and what should happen behind it.</p></div>
+    <div class="cap two"><h2>Then go down and watch</h2><p>This one was "Beat the owner". It is the same city, only closer.</p></div>
+  </div>
+</section>
+
+<section class="fight" aria-labelledby="fh">
+  <div class="lead">
+    <img src="img/corner.jpg" width="1800" height="748" loading="lazy" alt="Men shooting at each other around a street corner at night.">
+    <i class="flash" style="left:39%;top:54%"></i><i class="flash b" style="left:28.5%;top:62%"></i>
+    <span class="hole" data-hit data-x=".62" data-y=".34"></span>
+  </div>
+  <div class="in">
+    <h2 id="fh">Every bullet ends up somewhere</h2>
+    <p>Each round is traced in 3D, even when you are not looking. A miss keeps going until it finds a shop window, a passerby or one of your own men.</p>
+    <div class="desk">
+      <figure class="l"><img src="img/guns.jpg" width="1500" height="986" loading="lazy" alt="The gun shop screen with a list of weapons and prices."><figcaption>The gun shop does not ask what it is for.</figcaption></figure>
+      <figure class="r"><img src="img/garage.jpg" width="1500" height="986" loading="lazy" alt="The garage screen with paint, plates and engine work for a sedan."><figcaption>The garage takes the holes out of the car afterwards.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="press" id="papers" aria-labelledby="ph">
+  <div class="pin">
+    <div class="sheet" id="sheet"><img src="img/paper.jpg" width="2000" height="856" alt="The Evening Trumpet, an in-game newspaper. Headline: Man paints own crosswalk."><span class="hole big" data-hit data-x=".31" data-y=".4"></span></div>
+    <div class="cap"><h2 id="ph">You will read about it in the morning</h2><p>Detectives build a case, lawyers know a judge and reporters listen to the police calls. You may still lose the front page to a man who painted his own crosswalk.</p></div>
+  </div>
+</section>
+
+<section class="all" id="everything" aria-labelledby="eh"><div class="in">
+  <h2 id="eh">Everything in the city so far</h2>
+  <div class="list" id="list"></div>
+  <a class="btn" href="guide.html">Read the full guide</a>
+</div></section>
+
+<section class="boss" aria-labelledby="dh"><div class="in">
+  <a class="play" href="https://youtu.be/pKK5aChvbes"><img src="img/boss.jpg" width="1280" height="720" loading="lazy" alt="Watch the character editor video. A stern boss beside a slider that runs from Modest to Legendary."></a>
+  <div><h2 id="dh">Dress your boss</h2><p>There are 44 faces, 44 haircuts and 32 tattoos, one of them for Mom. The tailor has opinions about red shoes.</p><a class="btn" href="https://youtu.be/pKK5aChvbes">Watch it on YouTube</a></div>
+</div></section>
+
+<section class="end" aria-labelledby="zh"><div class="in">
+  <div><h2 id="zh">I'm making this game on my own</h2>
+  <p>Follow the itch.io page and you will hear about it when there is a build to play.</p>
+  <div class="row"><a class="btn" href="https://mp3productions.itch.io/gangsters-1987">Follow on itch.io</a><a class="btn line" href="https://www.youtube.com/@gangsters1987game">YouTube channel</a></div>
+  <ul><li><a href="https://mp3productions.itch.io/gangsters-1987/devlog/1904564/dress-your-boss-the-city-will-notice">Devlog: Dress your boss. The city will notice.</a></li><li><a href="https://mp3productions.itch.io/gangsters-1987/devlog/1894356/a-city-of-up-to-80000-people-and-some-of-them-hate-you">Devlog: A city of up to 80,000 people, and some of them hate you</a></li></ul></div>
+  <div class="card"><img id="card" src="img/card.jpg" width="1100" height="1100" loading="lazy" alt="The ace of bullets, the game's playing card."></div>
+</div></section>
+</main>
+<footer><span>Gangsters 1987, by mp3productions</span><span>All pictures are from the game in development.</span></footer>
+<script src="site.js"></script>
+</body>
+</html>
