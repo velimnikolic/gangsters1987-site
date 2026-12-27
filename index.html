@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="intro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gangsters 1987</title>
-<meta name="claude:search" content="Website of Gangsters 1987, a single-player crime family simulation set in a border city, with some RTS and RPG. One long animated page with the ten main features, each a full-screen scene made from game footage. Links to the full feature list and the guide. Also: game landing page, mafia strategy game.">
 <meta name="description" content="A single-player simulation of a crime family and the border city that has to put up with it.">
 <link rel="canonical" href="https://gangsters1987.com/">
 <meta property="og:url" content="https://gangsters1987.com/">
@@ -13,49 +12,440 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gangsters1987.com/img/social.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#100d0c">
+<meta name="theme-color" content="#0d0908">
 <link rel="icon" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Oswald:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="site.css?5">
+<style>#listopen{display:none}a.store{color:inherit;text-decoration:none}</style>
+<meta name="claude:search" content="Website for the game Gangsters 1987. It opens on the logo, which settles into the corner, then nine full-screen pages and a closing page with the stores on what the game simulates: the living city, ways to play, the drug trade, witnesses and courts, police descriptions, the newspaper, ballistics, rackets and illegal businesses, and the harbor. Dark cinematic poster look that moves one screen at a time. Also: game landing page, feature tour, mafia strategy game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=League+Gothic&family=PT+Serif:ital@0;1&family=UnifrakturCook:wght@700&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--night:#0d0908;--ink:#170f0c;--paper:#f6ecd6;--dim:#d8caae;--line:#f6ecd638;--sign:#f6b820;--red:#a3160e;
+ /* one unit for all type and space: follows whichever side of the screen is tighter */
+ --u:min(1vw,1.75vh);--side:max(20px,min(5vw,8vh));--gap:clamp(3px,.35vw,7px);--cond:"League Gothic","Arial Narrow",Impact,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overflow:hidden}
+body{margin:0;background:var(--night);color:var(--paper);font:600 clamp(15px,calc(var(--u)*1.75),30px)/1.3 "Sofia Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
+h2,b{font-family:var(--cond);font-weight:400;text-wrap:balance}
+h2{font-size:var(--h1);line-height:.84}
+:root{--h1:clamp(52px,calc(var(--u)*11),250px);--h2:clamp(48px,calc(var(--u)*8.6),200px);--h3:clamp(24px,calc(var(--u)*3.2),72px)}
+b{display:block;line-height:.95}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+
+/* pages: one screen each. The page you leave sinks behind the one that arrives */
+main{height:100vh;height:100dvh;overflow-y:scroll;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:none;scrollbar-width:none;outline:0}
+main::-webkit-scrollbar{display:none}
+.page{position:relative;min-height:100%;display:grid;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;overflow:clip;view-timeline:--p}
+.in{position:relative;display:grid;min-height:100%;isolation:isolate}
+.in>*{position:relative;z-index:2}
+figure{position:relative;overflow:hidden;background:#211815;min-height:0}
+figure>img,figure>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.in>.bg{position:absolute;inset:0;z-index:0}
+.in::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--shade,none)}
+figcaption{position:absolute;z-index:2;inset:auto 0 0;padding:4em calc(var(--side)*.5) calc(var(--side)*.45);background:linear-gradient(#0d090800,#0d0908eb 72%);text-wrap:balance}
+figcaption b{font-size:clamp(30px,calc(var(--u)*4.4),100px)}figcaption span{display:block;margin-top:.3em;color:var(--dim)}
+figure::before{content:attr(data-n);display:none;position:absolute;z-index:3;top:10px;left:10px;font-size:15px;font-weight:700;line-height:1;padding:6px 8px;background:#fff;color:#000}
+.numbers figure::before{display:block}.numbers .bg::before{top:50%;left:50%}
+.top{padding-top:calc(var(--side)*1.9)}
+
+/* opening: the game's own logo on black, laid out in the handoff's px (GameLogo.cs): a 660 x 142 sign,
+   the rule and the bullet under the letters, whose shadow falls outside the sign */
+#intro{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;padding:var(--side)}#intro[hidden]{display:none}
+/* the logo is drawn to sit in a scene: a black veil thins over the first page, under the handoff's vignette and dark floor */
+.veil,.shade{position:absolute;inset:0}.veil{background:#000}
+.shade{background:radial-gradient(75% 85% at 50% 40%,#0000 55%,#000000a6),linear-gradient(#0000 40%,#0000008c)}
+#intro .line{position:relative;opacity:0}
+.intro main{overflow:hidden}
+.mark{position:relative;width:min(64vw,calc(var(--u)*56));aspect-ratio:660/142}
+.mark img{position:absolute;display:block;max-width:none}
+.mark .word{left:-12.121%;top:-36.62%;width:124.242%}
+.mark .rule{left:0;top:80.28%;width:100%}
+.mark .shot{left:93.885%;top:79.12%;width:7.273%}
+.line{margin-top:calc(var(--u)*5.5);font:400 clamp(24px,calc(var(--u)*3.6),76px)/1 var(--cond);color:var(--dim);text-align:center}
+.intro header,.intro #rail{opacity:0;visibility:hidden}header,#rail{transition:opacity .35s ease-out}
+
+/* 1 city: the number is the picture */
+.city{--shade:linear-gradient(90deg,#0d0908f0 4%,#0d090800 50%),linear-gradient(270deg,#0d0908f7 0,#0d0908c4 30%,#0d090800 54%)}
+.city .in{grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;padding:calc(var(--side)*1.9) calc(var(--side)*1.3) var(--side) var(--side);column-gap:var(--side)}
+.count{grid-area:1/1/3/2;align-self:end;display:flex;align-items:flex-end;gap:calc(var(--u)*2.2)}
+.count b{flex:none;font-size:clamp(84px,calc(var(--u)*15),340px);line-height:.76;color:var(--sign);margin-left:-.03em}.count span{max-width:13em;padding-bottom:.1em;font-size:clamp(17px,calc(var(--u)*2),38px);text-wrap:balance}
+.town{grid-area:1/2/3/3;align-self:end;justify-self:end;width:max-content;max-width:100%}
+.town h2{font-size:clamp(34px,calc(var(--u)*4.4),100px);line-height:.9;padding-bottom:.3em;margin-bottom:calc(var(--u)*1.5);border-bottom:2px solid #f6ecd699}
+.runs{display:grid;gap:calc(var(--u)*1.1)}
+.runs li{display:flex;align-items:baseline;gap:.6em}
+.runs b{font-size:clamp(23px,calc(var(--u)*2.7),60px)}.runs span{color:var(--dim)}
+
+/* 2 ways: three doors */
+.ways .in{grid-template-rows:minmax(0,1fr) auto}
+.ways .in::before{z-index:3;background:linear-gradient(#0d0908e6,#0d090800 44%)}
+.ways h2{position:absolute;z-index:4;top:calc(var(--side)*1.9);left:var(--side);pointer-events:none}
+.trio{display:flex;gap:var(--gap);min-height:0}.trio figure{flex:1 1 0;transition:flex-grow .7s var(--ease)}
+@media(hover:hover){.trio figure:hover{flex-grow:1.5}}
+.trio figcaption{padding:6em calc(var(--side)*.7) calc(var(--side)*.7)}.trio figcaption b{font-size:clamp(38px,calc(var(--u)*6),140px);white-space:nowrap}.trio span{max-width:17em}
+.foot{padding:calc(var(--side)*.42) var(--side);background:var(--sign);color:var(--ink);font:400 var(--h3)/1 var(--cond)}
+
+/* 3 drugs: the route runs along the bottom */
+.drugs{--shade:linear-gradient(0deg,#0d0908 0,#0d0908eb 32%,#0d090800 66%),linear-gradient(100deg,#0d0908f2 5%,#0d0908a6 45%,#0d090800 74%)}
+.drugs .in{grid-template-rows:auto minmax(0,1fr) auto;padding:calc(var(--side)*1.9) calc(var(--side)*1.3) var(--side) var(--side)}
+.says{margin-top:calc(var(--u)*2.2);max-width:46em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9em 2.2em;align-content:start}.says li{padding:.3em 0 .3em 1em;border-left:3px solid var(--sign);text-wrap:balance}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.route li{position:relative;border-top:3px solid var(--sign);padding:calc(var(--u)*1.3) calc(var(--u)*3) 0 0}
+.route li:not(:last-child)::after{content:"";position:absolute;right:calc(var(--u)*1.4);top:calc(var(--u)*-.65 - 1.5px);width:calc(var(--u)*1.3);height:calc(var(--u)*1.3);border:solid var(--sign);border-width:3px 3px 0 0;transform:rotate(45deg)}
+.route b{font-size:clamp(38px,calc(var(--u)*6),140px);line-height:.9}.route span{display:block;margin-top:.35em;color:var(--dim)}
+
+/* 4 law: red field against the picture */
+.law .in{grid-template-columns:minmax(0,44%) minmax(0,1fr)}
+.panel{background:linear-gradient(160deg,#c3241a,#8c0f08);color:#fff4e6;padding:calc(var(--side)*1.9) var(--side) var(--side);display:flex;flex-direction:column;justify-content:flex-end}
+.panel h2,.side h2,.head h2{font-size:var(--h2)}
+.points{margin-top:calc(var(--u)*1.8)}.panel .points li{border-color:#ffe3d380}.points li{border-top:1px solid var(--line);padding:calc(var(--u)*.9) 0;font:400 var(--h3)/1.02 var(--cond);text-wrap:balance}
+
+/* 5 guns: one bullet, followed from the barrel to where it ends up */
+.guns{--shade:linear-gradient(0deg,#0d0908 0,#0d0908d9 34%,#0d090800 70%),linear-gradient(110deg,#0d0908e0 5%,#0d090800 60%)}
+.guns .in{grid-template-rows:auto minmax(0,1fr) auto auto;padding-block:calc(var(--side)*1.9) var(--side)}
+.guns h2{padding-inline:var(--side);max-width:9em}
+.path{grid-row:3;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:var(--side);--y:calc(var(--u)*1.4)}
+.path::before{content:"";position:absolute;left:0;right:0;top:var(--y);height:2px;background:linear-gradient(90deg,#f6ecd600,#f6ecd6b3 12%,#f6ecd6b3)}
+.path li{position:relative;padding:calc(var(--u)*4) calc(var(--u)*2) 0 0}
+.path li::before{content:"";position:absolute;left:0;top:calc(var(--y) - 7px);width:16px;height:16px;border-radius:50%;background:var(--sign)}
+.path b{font-size:clamp(27px,calc(var(--u)*4.4),100px)}
+.slug{position:absolute;top:calc(var(--y) - var(--u)*1.1);left:calc(var(--side) + (100% - 2*var(--side))*.75 + 24px);width:calc(var(--u)*4.4);min-width:44px}
+.note{grid-row:4;padding:calc(var(--u)*2.6) var(--side) 0;max-width:46em;color:var(--dim)}
+
+/* 6 business: a wall of places, one yellow sign among them */
+.biz .in{grid-template:repeat(2,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:var(--gap)}
+.head{grid-area:2/1/3/3;background:linear-gradient(200deg,#ffc93d,#eda50e);color:var(--ink);padding:calc(var(--side)*.7) var(--side);display:flex;flex-direction:column;justify-content:flex-end}
+.head p{margin-top:.6em;max-width:22em}
+
+/* 7 harbor: the ship above, the dock below */
+.port .in{grid-template-rows:minmax(0,1fr) auto}
+.lead::after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,#0d0908eb 4%,#0d090866 40%,#0d090800 66%),linear-gradient(#0d090899,#0d090800 26%)}
+.lead h2{position:absolute;z-index:2;left:var(--side);bottom:.24em}
+.dock{background:#10302a;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*2.2);padding:calc(var(--u)*2.2) calc(var(--side)*1.3) calc(var(--side)*.8) var(--side)}
+.dock figure{height:calc(var(--u)*10.5)}.dock p{margin-top:.5em;font:400 var(--h3)/1.02 var(--cond);text-wrap:balance}
+
+/* 8 looks: the statement a witness gives, with the parts you can change marked */
+.looks .in{grid-template-columns:minmax(0,1fr) minmax(0,48%)}
+.side{padding:calc(var(--side)*1.9) calc(var(--side)*1.3) var(--side) var(--side);display:flex;flex-direction:column;justify-content:flex-end;gap:calc(var(--u)*2.2)}
+
+.stmt{background:#efe4c8;color:#1b1310;padding:calc(var(--u)*2.2) calc(var(--u)*2.6) calc(var(--u)*2.6);font:500 clamp(15px,calc(var(--u)*1.72),30px)/1.6 "IBM Plex Mono",ui-monospace,Menlo,monospace;transform:rotate(-1.3deg);box-shadow:0 1.2em 3em #000a}
+.stmt b{font:600 1em/1.2 "IBM Plex Mono",ui-monospace,Menlo,monospace;border-bottom:2px solid;padding-bottom:.5em;margin-bottom:.8em}
+mark{background:var(--sign);color:inherit;padding:.1em .3em;white-space:nowrap}
+.after{color:var(--dim)}
+
+/* the last page: the logo again, where it is coming, and the small print */
+.end{--shade:linear-gradient(#0d0908e0,#0d0908f2)}
+.end .in{grid-template-rows:minmax(0,1fr) auto}
+.fin{display:grid;justify-items:center;align-content:center;gap:calc(var(--u)*2.4);padding:calc(var(--side)*1.4) var(--side) var(--side);text-align:center}
+.biglogo{display:block;width:min(74vw,calc(var(--u)*58));height:auto}
+.fin h2{font-size:clamp(40px,calc(var(--u)*6.4),150px);color:var(--sign)}
+.stores{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*1.4)}
+.store{min-width:calc(var(--u)*17);padding:.42em 1.1em .5em;border:2px solid #f6ecd699;font:400 var(--h3)/1 var(--cond)}
+footer{position:relative;z-index:2;display:grid;gap:.35em;justify-items:center;padding:calc(var(--u)*1.5) calc(var(--side)*1.3) calc(var(--side)*.6);border-top:1px solid var(--line);color:var(--dim);font:400 clamp(13px,calc(var(--u)*1.05),18px)/1.4 "Sofia Sans",Arial,sans-serif;text-align:center;text-wrap:balance}
+footer p{max-width:70em}
+.atend #home{opacity:0;visibility:hidden}#home{transition:opacity .4s,visibility .4s}
+
+/* film: grain and a vignette lie over every page; neither moves */
+#grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.11;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vig{position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000 55%,#000000a6 118%)}
+
+/* press: what you can do on the left, the morning's front page on the right */
+.press .in{grid-template-columns:minmax(0,44%) minmax(0,1fr)}
+.lede{padding:calc(var(--side)*1.5) calc(var(--side)*.8) calc(var(--side)*.9) var(--side);display:flex;flex-direction:column;justify-content:flex-end}.lede h2{font-size:var(--h2)}
+.sheet{align-self:center;margin:calc(var(--side)*1.15) calc(var(--side)*1.4) calc(var(--side)*.6) 0;padding:calc(var(--u)*1.9) calc(var(--u)*2.8) calc(var(--u)*2.2);background:#e9dfc6;color:#17100d;transform:rotate(1.1deg);box-shadow:0 1.5em 4em #000c;display:grid;gap:calc(var(--u)*1.3)}
+.mast{white-space:nowrap;font:700 clamp(28px,calc(var(--u)*4.5),104px)/1 "UnifrakturCook","Old English Text MT",Georgia,serif;text-align:center}
+.date{display:flex;justify-content:space-between;gap:1em;border-block:2px solid;padding:.4em 0;font:500 clamp(13px,calc(var(--u)*1.1),20px)/1.2 "IBM Plex Mono",ui-monospace,Menlo,monospace}
+.sheet h3{font:400 clamp(34px,calc(var(--u)*5.6),130px)/.9 var(--cond);text-transform:uppercase}
+.story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:calc(var(--u)*2.2)}
+.sheet figure>img{filter:grayscale(1) contrast(1.15);transition:none!important;transform:none!important}
+.deck{font:italic 400 clamp(15px,calc(var(--u)*1.6),28px)/1.3 "PT Serif",Georgia,serif;padding-bottom:.8em}
+.briefs div{border-top:1px solid;padding:calc(var(--u)*.55) 0}
+.briefs b{font-size:clamp(20px,calc(var(--u)*2.3),52px);text-transform:uppercase}.briefs span{display:block;margin-top:.2em;font:400 clamp(13px,calc(var(--u)*1.2),21px)/1.3 "PT Serif",Georgia,serif}
+
+/* motion: transforms, opacity and clip only */
+@media(prefers-reduced-motion:reduce){#intro .line{opacity:1}.veil{opacity:.4}}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){.in{animation:sink linear both;animation-timeline:--p;animation-range:exit 0% exit 100%}@keyframes sink{to{transform:translateY(42%) scale(.94);opacity:.25}}}
+ #intro.run .line{animation:arrive .6s 1s both}@keyframes arrive{from{opacity:0;transform:translateY(.4em)}to{opacity:1}}
+ .js figure>:is(img,video){transition:transform 10s cubic-bezier(.1,.5,.3,1)}.js .page:not(.on) figure>:is(img,video){transform:scale(1.12);transition-duration:1s}
+ .js h2{transition:clip-path 1s var(--ease),translate 1s var(--ease);clip-path:inset(-.2em -.1em -.35em)}.js .page:not(.on) h2{clip-path:inset(-.2em -.1em 105%);translate:0 .3em;transition-duration:.2s}
+ .js :is(.trio,.biz .in,.dock,.law .in,.looks .in)>figure,.js .dock figure{transition:opacity .9s}.js .page:not(.on) :is(.trio,.biz .in,.dock>div,.law .in,.looks .in)>figure{opacity:0;transition-duration:.2s}
+ .js .on :is(.trio,.biz .in)>figure:nth-of-type(2){transition-delay:.1s}.js .on :is(.trio,.biz .in)>figure:nth-of-type(3){transition-delay:.2s}.js .biz.on .in>figure:nth-of-type(4){transition-delay:.3s}.js .biz.on .in>figure:nth-of-type(n+5){transition-delay:.4s}
+ .js :is(.count,.runs li,.says li,.route li,.points li,.path li,.note,.foot,.head p,.dock>div,.stmt,.sheet,.after,.biglogo,.stores,footer,.trio figcaption){transition:opacity .6s,translate .9s var(--ease)}
+ .js .page:not(.on) :is(.count,.runs li,.says li,.route li,.points li,.path li,.note,.foot,.head p,.dock>div,.stmt,.sheet,.after,.biglogo,.stores,footer,.trio figcaption){opacity:0;translate:0 30px;transition-duration:.2s}
+ .js .on :is(.count,.note,.foot,.head p,.stmt,.sheet){transition-delay:.15s}.js .on .after{transition-delay:.3s}.js .on .stores{transition-delay:.25s}.js .on footer{transition-delay:.4s}
+ .js .on :is(.runs,.says,.route,.points,.path,.dock,.trio)>:nth-child(1){transition-delay:.15s}.js .on :is(.runs,.says,.route,.points,.path,.dock,.trio)>:nth-child(2){transition-delay:.23s}.js .on :is(.runs,.says,.route,.points,.path,.dock,.trio)>:nth-child(3){transition-delay:.31s}.js .on :is(.runs,.says,.route,.points,.path,.dock)>:nth-child(4){transition-delay:.39s}.js .on .runs>:nth-child(n+5){transition-delay:.47s}
+ .js .guns:not(.on) .slug{opacity:0}.guns.on .slug{animation:shot 1.5s .5s cubic-bezier(.2,.5,.25,1) both}@keyframes shot{from{transform:translateX(-100vw)}}
+ #cut{transition:opacity .24s}
+}
+
+/* always in reach: logo to the start, menu, and a rail with first and last */
+#cut{position:fixed;inset:0;z-index:8;background:#000;opacity:0;pointer-events:none}#cut.on{opacity:1}
+header{position:fixed;z-index:6;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(var(--side)*.42) calc(var(--side)*.42) 0 var(--side);pointer-events:none}header button{pointer-events:auto}
+#home{--lw:clamp(118px,calc(var(--u)*14),266px)}#home img{display:block;width:var(--lw);margin:0 0 0 calc(var(--lw)*-.0597);transform-origin:0 0;transition:transform .6s var(--ease)}
+.tools{display:flex;gap:8px;pointer-events:auto}#replay{width:44px;height:44px;display:grid;place-items:center;background:#0d0908d9}#replay svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#replay:hover{background:var(--sign);color:var(--ink)}
+#menuopen,#menuclose,#listclose,#listopen{min-height:44px;padding:0 18px;background:#0d0908d9;font-weight:700;font-size:16px;line-height:1}
+#menuopen:hover,#menuclose:hover{background:var(--sign);color:var(--ink)}
+#rail{position:fixed;z-index:6;right:calc(var(--side)*.42 - 14px);top:50%;transform:translateY(-50%);display:grid;justify-items:center;background:#0d0908b0}
+#rail>button{width:40px;height:44px;display:grid;place-items:center}#rail svg{width:20px;fill:none;stroke:currentColor;stroke-width:2}
+#rail button:disabled{opacity:.3;cursor:default}#rail>button:hover:enabled{background:var(--sign);color:var(--ink)}
+#ticks{display:grid}#ticks button{width:40px;height:clamp(14px,2.6vh,24px);display:grid;place-items:center}
+#ticks button::before{content:"";width:12px;height:2px;background:#fff;opacity:.6;transition:width .3s}#ticks button:hover::before{width:22px;opacity:1}#ticks [aria-current]::before{width:26px;height:4px;opacity:1;background:var(--sign)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}main:focus-visible{outline:0}
+
+dialog{border:0;color:var(--paper);overscroll-behavior:contain}dialog::backdrop{background:#000a}
+#menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:calc(var(--side)*1.4) var(--side);background:var(--night);overflow:auto}
+#menu[open]{display:grid;align-content:center;gap:calc(var(--side)*.5)}
+#menuclose{position:fixed;top:calc(var(--side)*.42);right:calc(var(--side)*.42)}
+#chapters{columns:2;column-gap:calc(var(--side)*1.2)}#chapters li{break-inside:avoid}
+#chapters button{width:100%;min-height:44px;text-align:left;padding:.16em 0;font:400 clamp(27px,calc(var(--u)*4.2),84px)/.98 var(--cond)}#chapters button:hover,#chapters [aria-current]{color:var(--sign)}
+#listopen{justify-self:start;background:#ffffff1a}
+#list{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 40px);padding:0 clamp(16px,3vw,40px) 28px;background:#1b1412;color:var(--dim);font-size:16px}
+#list form{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:18px 0 12px;background:#1b1412}#list h2{font-size:46px;color:var(--paper)}#listclose{background:var(--sign);color:var(--ink)}
+#list label{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;color:var(--paper);font-weight:600}#list input{width:20px;height:20px;accent-color:var(--sign)}
+#shots{columns:2;column-gap:40px;margin-top:8px}#shots li{break-inside:avoid;border-top:1px solid var(--line)}#shots button{display:grid;grid-template-columns:2.6em 1fr;width:100%;min-height:44px;padding:9px 0;text-align:left}#shots button:hover{color:var(--sign)}#shots b{color:var(--paper)}
+
+/* upright screens: phone, tablet, a narrow pane beside the chat */
+@media(max-aspect-ratio:1/1){
+ :root{--u:min(1.55vw,1.05vh);--side:max(16px,4.4vw)}
+ body{font-size:clamp(15px,calc(var(--u)*1.9),30px);line-height:1.25}
+ :root{--h1:clamp(46px,calc(var(--u)*10.5),190px);--h2:var(--h1);--h3:clamp(21px,calc(var(--u)*3.4),60px)}
+ .mark{width:min(72vw,calc(var(--u)*56))}
+ header{padding:12px 10px 0 var(--side)}#home{--lw:clamp(104px,21vw,190px)}
+ #rail{right:0;background:#0d090870}#rail>button{width:30px;height:44px;background:#0d0908b0}#ticks button{width:30px;height:15px;justify-items:end;padding-right:3px}#ticks button::before{width:6px;box-shadow:0 0 0 1px #0d090866}#ticks [aria-current]::before{width:14px}
+ #chapters,#shots{columns:1}#menu{padding-top:70px}
+ .city{--shade:linear-gradient(0deg,#0d0908 0,#0d0908eb 46%,#0d090800 76%),linear-gradient(#0d0908b3,#0d090800 24%)}
+ .city .in{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr);padding:76px 34px var(--side) var(--side)}
+ .count{grid-area:2/1;gap:12px}.count b{font-size:clamp(70px,calc(var(--u)*16),220px)}
+ .town{grid-area:3/1;width:auto;justify-self:stretch;margin-top:20px}.town h2{font-size:clamp(30px,calc(var(--u)*5),90px);margin-bottom:10px}.runs{gap:7px}.runs b{font-size:clamp(21px,calc(var(--u)*3.2),56px)}
+ .ways .in{grid-template-rows:auto minmax(0,1fr) auto}.ways .in::before{display:none}.ways h2{position:static;padding:76px 34px 12px var(--side)}.trio{flex-direction:column}.trio figcaption{padding:2.5em 34px 12px var(--side)}.trio figcaption b{font-size:clamp(32px,calc(var(--u)*5.6),110px)}.trio span{margin-top:.15em}
+ .foot{padding:12px 34px 14px var(--side)}
+ .drugs .in,.guns .in{padding-top:76px}.drugs .in{padding-right:34px}
+ .route{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.route li{padding:8px 0 0}.route li:not(:last-child)::after{display:none}.route b{font-size:clamp(30px,calc(var(--u)*5.2),110px)}
+ .says{grid-template-columns:minmax(0,1fr);gap:.45em}.says li{padding-block:.2em}
+ .law .in{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}.law figure{grid-row:1}.panel{padding:18px 34px var(--side) var(--side)}.points{margin-top:12px}.points li{padding:8px 0}
+ .path{grid-template-columns:minmax(0,1fr);padding-left:calc(var(--side) + 26px);gap:10px}.path::before{left:calc(var(--side) + 7px);right:auto;top:0;bottom:0;width:2px;height:auto;background:#f6ecd6b3}
+ .path li{padding:0}.path li::before{left:-26px;top:.25em}.path b{font-size:clamp(26px,calc(var(--u)*4.6),90px)}.slug{display:none}.note{padding-right:34px}
+ .biz .in{grid-template:repeat(3,minmax(0,1fr)) auto/repeat(2,minmax(0,1fr))}.head{grid-area:4/1/5/3;padding:16px 34px var(--side) var(--side)}.head p{margin-top:.4em}
+ figcaption{padding:2.4em 10px 9px}figcaption b{font-size:clamp(26px,calc(var(--u)*4.4),80px)}figcaption span{margin-top:.1em}
+ .dock{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 34px var(--side) var(--side)}.dock figure{height:clamp(64px,12vh,170px)}.dock p{margin-top:.3em}
+ .press .in{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}.press .in>*{grid-column:1}.lede{display:contents}.lede h2{padding:76px 34px 0 var(--side)}.lede .points{grid-row:3;padding:0 34px var(--side) var(--side);margin-top:0}.press .points li{padding:6px 0}
+ .sheet{grid-row:2;align-self:center;margin:10px 34px 12px var(--side);padding:10px 14px 12px;gap:7px;transform:rotate(.8deg)}.mast{font-size:clamp(28px,8.6vw,80px)}.date span:nth-child(2){display:none}
+ .story{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px}.deck{padding-bottom:.4em}.briefs div{padding:4px 0}.briefs span{display:none}.briefs b{font-size:clamp(18px,calc(var(--u)*3),44px)}
+ .fin{padding:76px 34px 20px var(--side);gap:18px}.store{min-width:38vw}footer{padding:12px 34px var(--side) var(--side)}
+ .looks .in{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}.side{padding:18px 34px var(--side) var(--side);gap:14px}.stmt{padding:12px 14px 14px;line-height:1.55}
+}
+</style>
 </head>
 <body>
-<header class="hud">
-  <p class="telex" aria-hidden="true"><b>Telex</b> <span id="telex">Quiet. The umbrella factory went on strike. Sunny all week.</span></p>
-  <nav aria-label="Main"><a href="features.html">Features</a><a href="guide.html">Guide</a><a class="cta" href="https://mp3productions.itch.io/gangsters-1987">Follow</a></nav>
-  <i id="bar"></i>
-</header>
-<main>
-<section class="hero" id="top">
-  <video class="pic" muted loop playsinline autoplay poster="img/hero-p.jpg" src="img/hero.mp4" aria-label="The Boss stands in front of a black sedan with two men. His clothes keep changing."></video>
-  <div class="cap">
-    <h1><img src="img/logo.png" width="1100" height="261" alt="Gangsters 1987"></h1>
-    <div><p>A single-player simulation of a crime family and the border city that has to put up with it.</p>
-    <p class="btns"><a class="btn" href="https://mp3productions.itch.io/gangsters-1987">Follow on itch.io</a><a class="btn line" href="features.html">All features</a></p></div>
-  </div>
-</section>
-<section class="sc" id="city" style="--len:4" aria-labelledby="h-city"><div class="pin"><div class="zoom"><div style="--i:0"><img class="pic" src="img/w-donut.jpg" loading="lazy" alt="Dot’s Donuts, with a giant pink donut on the roof."></div><div style="--i:1"><img class="pic" src="img/w-city.jpg" loading="lazy" alt="The same city from high above."></div><div style="--i:2"><img class="pic" src="img/map.jpg" loading="lazy" alt="The city drawn as a map."></div><div style="--i:3"><img class="pic" src="img/w-map.jpg" loading="lazy" alt="The map lying on a desk beside a lamp and an ashtray."></div></div><div class="say"><h2 id="h-city"><span class="w"><span style="--n:0">Zoom</span></span> <span class="w"><span style="--n:1">out</span></span> <span class="w"><span style="--n:2">until</span></span> <span class="w"><span style="--n:3">it’s</span></span> <span class="w"><span style="--n:4">a</span></span> <span class="w"><span style="--n:5">map</span></span></h2><p>Up to 80,000 people live here, with homes, jobs and opinions. Pull back far enough and the whole city lies on your desk. <a href="guide.html#the-turf-map">How it works</a></p></div></div></section>
-<section class="sc" id="crew" style="--len:3" aria-labelledby="h-crew"><div class="pin"><div class="flip" aria-label="One man after another, all of them possible Bosses." role="img"><img class="pic" src="img/face-01.jpg" loading="lazy" alt=""><img class="pic" src="img/face-02.jpg" loading="lazy" alt=""><img class="pic" src="img/face-03.jpg" loading="lazy" alt=""><img class="pic" src="img/face-04.jpg" loading="lazy" alt=""><img class="pic" src="img/face-05.jpg" loading="lazy" alt=""><img class="pic" src="img/face-06.jpg" loading="lazy" alt=""><img class="pic" src="img/face-07.jpg" loading="lazy" alt=""><img class="pic" src="img/face-08.jpg" loading="lazy" alt=""><img class="pic" src="img/face-09.jpg" loading="lazy" alt=""><img class="pic" src="img/face-10.jpg" loading="lazy" alt=""><img class="pic" src="img/face-11.jpg" loading="lazy" alt=""><img class="pic" src="img/face-12.jpg" loading="lazy" alt=""><img class="pic" src="img/face-13.jpg" loading="lazy" alt=""><img class="pic" src="img/face-14.jpg" loading="lazy" alt=""><img class="pic" src="img/face-15.jpg" loading="lazy" alt=""><img class="pic" src="img/face-16.jpg" loading="lazy" alt=""><img class="pic" src="img/face-17.jpg" loading="lazy" alt=""><img class="pic" src="img/face-18.jpg" loading="lazy" alt=""><img class="pic" src="img/face-19.jpg" loading="lazy" alt=""><img class="pic" src="img/face-20.jpg" loading="lazy" alt=""><img class="pic" src="img/face-21.jpg" loading="lazy" alt=""><img class="pic" src="img/face-22.jpg" loading="lazy" alt=""></div><div class="say"><h2 id="h-crew"><span class="w"><span style="--n:0">Pick</span></span> <span class="w"><span style="--n:1">a</span></span> <span class="w"><span style="--n:2">face</span></span></h2><p>There are 44 of them, 44 haircuts and 32 tattoos. Choose carefully. Witnesses describe your clothes to the police. <a href="guide.html#clothes-and-tattoos">How it works</a></p></div></div></section>
-<section class="sc" id="racket" style="--len:3.4" aria-labelledby="h-racket"><div class="pin"><div class="say"><h2 id="h-racket"><span class="w"><span style="--n:0">Every</span></span> <span class="w"><span style="--n:1">shop</span></span> <span class="w"><span style="--n:2">has</span></span> <span class="w"><span style="--n:3">an</span></span> <span class="w"><span style="--n:4">owner</span></span></h2><p>Name a weekly price at the door. The owner says yes, or you have 12 hours to do something about it. <a href="guide.html#protection-money">How it works</a></p></div><div class="track"><img class="" src="img/w-donut.jpg" loading="lazy" alt="Dot’s Donuts."><img class="" src="img/shop-laundry.jpg" loading="lazy" alt="Bright Wash, a laundry."><img class="" src="img/w-racket.jpg" loading="lazy" alt="Dregg’s, a corner bar."><img class="" src="img/shop-print.jpg" loading="lazy" alt="Quick Print and its neighbours."><img class="" src="img/shop-racing.jpg" loading="lazy" alt="A betting shop with horses in the window."></div></div></section>
-<section class="sc" id="club" style="--len:3" aria-labelledby="h-club"><div class="pin"><img class="pic" src="img/w-club.jpg" loading="lazy" alt="A full dance floor lit in squares of colour."><div class="roof"><img class="pic" src="img/club-roof.jpg" loading="lazy" alt="The Pink Flamingo nightclub from outside, with its neon sign."></div><div class="say"><h2 id="h-club"><span class="w"><span style="--n:0">The</span></span> <span class="w"><span style="--n:1">roof</span></span> <span class="w"><span style="--n:2">comes</span></span> <span class="w"><span style="--n:3">off</span></span></h2><p>Run a nightclub from ten at night to five in the morning. Judges come in to gamble, and they sign for what they lose. <a href="guide.html#the-nightclub">How it works</a></p></div></div></section>
-<section class="sc" id="drugs" style="--len:2.8" aria-labelledby="h-drugs"><div class="pin"><div class="lamp"><img class="pic" src="img/w-corner.jpg" loading="lazy" alt="A street corner at night."></div><div class="say"><h2 id="h-drugs"><span class="w"><span style="--n:0">Own</span></span> <span class="w"><span style="--n:1">the</span></span> <span class="w"><span style="--n:2">corner</span></span></h2><p>Buy weight, cut it, set the price and put a man under the lamp. Some of the customers are police. <a href="guide.html#corners-and-dealers">How it works</a></p></div></div></section>
-<section class="sc" id="jobs" style="--len:2.6" aria-labelledby="h-jobs"><div class="pin"><img class="pic" src="img/w-truck.jpg" loading="lazy" alt="A delivery lorry in the middle of a junction."><div class="say"><h2 id="h-jobs"><span class="w"><span style="--n:0">Stop</span></span> <span class="w"><span style="--n:1">the</span></span> <span class="w"><span style="--n:2">lorry</span></span></h2><p>Or the armoured van, or the bank. You can crack the vault in a few hours or blow the wall and be quick. <a href="guide.html#vans-and-lorries">How it works</a></p></div></div></section>
-<section class="sc" id="fights" style="--len:3" aria-labelledby="h-fights"><div class="pin"><div class="slats" role="img" aria-label="A shootout at night along a row of shops."><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i></div><div class="say"><h2 id="h-fights"><span class="w"><span style="--n:0">Every</span></span> <span class="w"><span style="--n:1">bullet</span></span> <span class="w"><span style="--n:2">lands</span></span> <span class="w"><span style="--n:3">somewhere</span></span></h2><p>Men take cover, flank, panic and drop the gun. A miss hits a window, or somebody who was only passing. <a href="guide.html#gunfights">How it works</a></p></div></div></section>
-<section class="sc" id="cars" style="--len:3.4" aria-labelledby="h-cars"><div class="pin"><div class="say"><h2 id="h-cars"><span class="w"><span style="--n:0">Tell</span></span> <span class="w"><span style="--n:1">the</span></span> <span class="w"><span style="--n:2">mechanic</span></span> <span class="w"><span style="--n:3">everything</span></span></h2><p>He has seen worse. The patrol walks right past a car that looks like it doesn’t run. <a href="guide.html#the-mechanic">How it works</a></p></div><ul class="mods"><li style="--i:0">New paint</li><li style="--i:1">Fake plates</li><li style="--i:2">Tinted glass</li><li style="--i:3">A turbo</li><li style="--i:4">Nitrous</li><li style="--i:5">A quiet muffler</li><li style="--i:6">Armour plating</li><li style="--i:7">Bulletproof glass</li><li style="--i:8">Run-flat tyres</li><li style="--i:9">A ram bar</li><li style="--i:10">Firing ports</li><li style="--i:11">A hidden gun box</li><li style="--i:12">A finish that looks like a wreck</li></ul><img class="bench" src="img/garage.jpg" loading="lazy" alt="The mechanic’s screen with a Monarch Brougham on it."></div></section>
-<section class="sc" id="law" style="--len:2.8" aria-labelledby="h-law"><div class="pin"><img class="pic" src="img/w-law.jpg" loading="lazy" alt="Police car 310 with its lights on."><i class="red"></i><i class="blue"></i><div class="say"><h2 id="h-law"><span class="w"><span style="--n:0">Nobody</span></span> <span class="w"><span style="--n:1">saw</span></span> <span class="w"><span style="--n:2">it?</span></span> <span class="w"><span style="--n:3">It</span></span> <span class="w"><span style="--n:4">didn’t</span></span> <span class="w"><span style="--n:5">happen</span></span></h2><p>The police only know what somebody saw, heard or reported. The witness is walking to a payphone. You have until he dials. <a href="guide.html#the-police">How it works</a></p></div></div></section>
-<section class="sc" id="papers" style="--len:3" aria-labelledby="h-papers"><div class="pin"><img class="sheet" src="img/trumpet.jpg" loading="lazy" alt="The front page of The Evening Trumpet. The headline is Man paints own crosswalk."><div class="say"><h2 id="h-papers"><span class="w"><span style="--n:0">Read</span></span> <span class="w"><span style="--n:1">about</span></span> <span class="w"><span style="--n:2">yourself</span></span></h2><p>Two papers print what really happened last night. If you don’t like the coverage, one of them costs $300,000. <a href="guide.html#the-newspapers-and-the-wire">How it works</a></p></div></div></section>
-<section class="sc orders" id="all" style="--len:2.6" aria-labelledby="h-all"><div class="pin">
-<div class="say"><h2 id="h-all"><span class="w"><span style="--n:0">That</span></span> <span class="w"><span style="--n:1">was</span></span> <span class="w"><span style="--n:2">ten.</span></span> <span class="w"><span style="--n:3">I</span></span> <span class="w"><span style="--n:4">counted</span></span> <span class="w"><span style="--n:5">417.</span></span></h2><p class="btns"><a class="btn" href="features.html">See all 417</a><a class="btn line" href="guide.html">Read the guide</a></p></div>
-<div class="rows" aria-hidden="true"><div class="row"><span>KILL</span><span>DEMAND PROTECTION</span><span>BEAT THE OWNER</span><span>SMASH IT UP</span><span>SHOOT IT UP</span><span>TORCH IT</span><span>KILL THE OWNER</span><span>TAKE THE OWNER</span><span>COLLECT THE TAKE</span><span>ROB</span><span>TAKE THE LOAD</span><span>SEND THE POLICE</span><span>BUY HIM</span><span>BUY IT OUTRIGHT</span><span>TRADE</span><span>SHAKE DOWN THE BLOCK</span><span>SEND THE ROUND NOW</span><span>ASK AROUND</span><span>PUT THE CREW ON IT</span><span>SIT ON HIS DOOR</span><span>HIT THEIR FRONT</span></div><div class="row"><span>HIS WEEK IS ON US</span><span>TELL HIM TO SWEEP UP</span><span>TAKE HIS WEEK</span><span>TURN HIM DOWN</span><span>PAY FOR REPAIRS</span><span>BREAK IN</span><span>LEAN ON HIM</span><span>BOOK A SINGER</span><span>TURN SOMEBODY AWAY</span><span>LET THEM IN</span><span>PUT A DEALER INSIDE</span><span>NIGHT AT THE CLUB</span><span>CALL THEM BACK</span><span>CALL IN THE DEBT</span><span>WASH IT ALL</span><span>HOLD IT</span><span>COOK THE BOOKS</span><span>SEND HIM TO THE BANK</span><span>STOP THE LORRY</span><span>TAKE THE LORRY</span><span>HAGGLE</span></div><div class="row"><span>FRONT US THE PRODUCT</span><span>END THE WEEKLY DEAL</span><span>ORDER CHEMICALS</span><span>MARK THE CAR</span><span>BUY HIM OFF THEM</span><span>HAVE IT FOUND</span><span>HIT THE LOAD</span><span>PICK THE LOCK</span><span>BLOW THE DOORS</span><span>FORCE THE DOORS</span><span>CRACK IT</span><span>BLOW THE WALL</span><span>EVERYBODY ON THE FLOOR</span><span>TAKE THE MONEY</span><span>TAKE HIM</span><span>PUT THE QUESTION</span><span>LET HIM GO</span><span>FOR A WEEK’S TAKE</span><span>INTO THE RIVER</span><span>OFF A PIER</span><span>ON THE STREET</span></div><div class="row"><span>TURN HIM</span><span>TAIL HIM</span><span>RING THE PRECINCT</span><span>PIN AND GO ROUND</span><span>MASK ON</span><span>LEAN ON THE WITNESS</span><span>PAY HIM</span><span>HOLD FIRE</span><span>FALL BACK</span><span>RUN FOR IT</span><span>STOP RUNNING</span><span>PICK HIM UP</span><span>FINISH HIM</span><span>BOMBA</span><span>PLANT A BOMB</span><span>COLLECT GUNS</span><span>INVENTORY</span><span>BUY VEHICLE</span><span>SELL THIS CAR</span><span>GET IN</span><span>TAKE THE KEYS</span></div><div class="row"><span>THE BOOT</span><span>DRIVE IT TO HQ</span><span>BLOCK THE ROAD HERE</span><span>MOVE ON</span><span>TORCH THE CAR</span><span>BRING A CAR IN</span><span>DO THE WORK</span><span>LOSE THE EVIDENCE</span><span>CLEAR THE ROOM</span><span>LET THEM COME</span><span>LEAN ON THE REPORTER</span><span>BREAK HIS CAMERA</span><span>GIVE A TIP</span><span>PAY THE FAMILY</span><span>WE ARE DONE PAYING</span><span>WATCH THE CORNER</span><span>SCARE HIM OFF</span><span>ASK AT THE KIOSK</span><span>AMBUSH</span><span>CHANGE CLOTHES</span><span>GET TATTOOS</span></div></div></div></section>
-<section class="end" aria-labelledby="h-end">
-  <video class="pic" muted loop playsinline preload="none" poster="img/sink-p.jpg" src="img/sink.mp4" aria-label="A man with his feet in concrete sinks through green water."></video>
-  <div class="cap"><h2 id="h-end">In development. So is he.</h2>
-  <div><p>I’m making this on my own, for Windows and macOS. There is nothing to download yet. Follow the page and you’ll hear when there is.</p>
-  <p class="btns"><a class="btn" href="https://mp3productions.itch.io/gangsters-1987">Follow on itch.io</a><a class="btn line" href="https://www.youtube.com/@gangsters1987game">YouTube</a></p></div></div>
-</section>
+<main id="pages" tabindex="-1">
+
+<section class="page city" data-t="A living city"><div class="in">
+  <figure class="bg" data-n="1.1" data-s="Široka ulica po danu, puna ljudi: radnje, autobus, auta. Može snimak od desetak sekundi. Preko celog ekrana; levo i desno ide tekst, sredina ostaje čista."><video muted loop playsinline autoplay poster="img/n-street.jpg" src="img/n-street.mp4" aria-label="A street in the game by day, with a city bus and cars."></video></figure>
+  <p class="count"><b>80,000</b><span>people. Each one has a name, a face, a job and a home.</span></p>
+  <div class="town"><h2>A living city</h2><ul class="runs"><li><b>Buses and trains</b><span>run on a timetable</span></li><li><b>Garbage trucks</b><span>work their routes</span></li><li><b>Shops</b><span>open, close and go broke</span></li><li><b>Factories</b><span>get their goods from the harbor</span></li><li><b>Fear</b><span>spreads from block to block</span></li><li><b>Your name</b><span>good or bad, it spreads too</span></li></ul></div>
+</div></section>
+
+<section class="page ways" data-t="Play it your way"><div class="in">
+  <h2>Play it your way</h2>
+  <div class="trio"><figure class="" data-n="2.1" data-s="Uspravna slika: tvoji ljudi sa maskama pljačkaju dilera, radnju ili banku."><img src="img/c-bank.jpg" alt="A bank building on a downtown corner."><figcaption><b>Stick-up crew</b><span>Rob dealers, bag men, shops and banks. Hold no territory.</span></figcaption></figure><figure class="" data-n="2.2" data-s="Uspravna slika: mirna ulica noću, tvoj čovek neprimetan među prolaznicima."><img src="img/c-dusk.jpg" alt="A row of shops at dusk."><figcaption><b>Stay unknown</b><span>Declare no war. Nobody knows who you are.</span></figcaption></figure><figure class="" data-n="2.3" data-s="Uspravna slika: otvoren rat, ekipa sa oružjem na ulici ili požar."><img src="img/n-dusk.jpg" alt="A street of shops at dusk."><figcaption><b>Run the city</b><span>Take it block by block, in the open.</span></figcaption></figure></div>
+  <p class="foot">At the start nobody knows who runs what. You have to find out.</p>
+</div></section>
+
+<section class="page drugs" data-t="The drug trade"><div class="in">
+  <figure class="bg" data-n="3.1" data-s="Preko celog ekrana: diler na ćošku noću, kupci oko njega. Gore levo ide naslov, dole ide red teksta."><img src="img/w-corner.jpg" alt="A street corner at night."></figure>
+  <h2>The drug trade</h2>
+  <ul class="says"><li>Addicts start on light drugs and move to harder ones.</li><li>When the money runs out they buy cheaper, harder drugs.</li><li>A cocaine user who loses his job ends up on crack.</li><li>Word about good product spreads, and they leave their dealer for yours.</li></ul>
+  <ol class="route"><li><b>Supplier</b><span>Colombian or Mexican</span></li><li><b>Pickup</b><span>by ship, or by car across the border</span></li><li><b>Stash and lab</b><span>store it and cook it</span></li><li><b>Street</b><span>every block gets its own supply</span></li></ol>
+</div></section>
+
+<section class="page law" data-t="Witnesses and the law"><div class="in">
+  <div class="panel"><h2>Witnesses and the law</h2>
+  <ul class="points"><li>Anyone on the street can be a witness.</li><li>Witnesses describe you to the police.</li><li>Trials are played out in court, in front of a jury.</li><li>Hire a lawyer, post bail, or lean on the witness.</li></ul></div>
+  <figure class="" data-n="4.1" data-s="Uspravna ili kvadratna slika: sudnica, sudija, porota, optuženi."><img src="img/street-p.jpg" alt="A shopping street with people outside the shops."></figure>
+</div></section>
+
+<section class="page looks" data-t="What the witness saw"><div class="in">
+  <figure class="" data-n="5.1" data-s="Uspravna ili kvadratna slika: tvoj čovek izbliza, vidi se jakna, tetovaža, oružje, auto iza njega."><img src="img/hero-p.jpg" alt="Three men of a crew standing in front of a car."></figure>
+  <div class="side"><h2>What the witness saw</h2>
+  <p class="stmt"><b>Witness statement</b>Male, about thirty. <mark>Red jacket</mark>. <mark>Tattoo on the left arm</mark>. <mark>No mask</mark>. He carried a <mark>pistol</mark> and left in a <mark>blue sedan</mark>.</p>
+  <p class="after">Change the clothes, cover the tattoo, wear a mask, repaint the car. The description no longer fits.</p></div>
+</div></section>
+
+<section class="page press" data-t="Reporters and the press"><div class="in">
+  <div class="lede"><h2>Reporters and the press</h2>
+  <ul class="points"><li>Reporters walk the city and photograph what they find.</li><li>The morning paper is on sale at six.</li><li>Pay the editor to keep your name out.</li><li>Threaten a reporter and his photo is pulled.</li></ul></div>
+  <div class="sheet"><p class="mast">The Evening Trumpet</p><p class="date"><span>Monday, January 5, 1987</span><span>City edition</span><span>25¢</span></p>
+  <h3>Two shot dead downtown</h3>
+  <div class="story"><figure class="" data-n="6.1" data-s="Fotografija kakvu snimi reporter na licu mesta: tela, policija, okupljeni ljudi. Štampa se crno-belo u novinama."><img src="img/n-fire2.jpg" alt="A burning corner shop with a fire engine."></figure><div><p class="deck">Witnesses name a family. Police step up patrols in the quarter.</p>
+  <div class="briefs"><div><b>Faces in print</b><span>Police and rivals learn every face the paper prints.</span></div><div><b>Five days of heat</b><span>A family named in a story is policed harder for five days.</span></div><div><b>Extra edition</b><span>A dead boss, policeman or reporter brings out an extra.</span></div></div></div></div></div>
+</div></section>
+
+<section class="page guns" data-t="Every bullet is simulated"><div class="in">
+  <figure class="bg" data-n="7.1" data-s="Preko celog ekrana: pucnjava na ulici, razbijen izlog, pogođen auto, prolaznici beže. Donja trećina ostaje mirna, tu ide putanja metka."><img src="img/w-fire.jpg" alt="A corner building on fire with a police car in the road."></figure>
+  <h2>Every bullet is simulated</h2>
+  <ol class="path"><li><b>Fired</b></li><li><b>Missed the target</b></li><li><b>Went through a shop window</b></li><li><b>Hit a passer-by</b></li><img class="slug" src="img/bullet.png" alt=""></ol>
+  <p class="note">Every caliber has its own weight. A stray bullet can kill anyone, break glass or hit a car.</p>
+</div></section>
+
+<section class="page biz" data-t="Rackets and illegal business"><div class="in">
+  <figure class="" data-n="8.1" data-s="Radnja koja plaća reket, spreda, vlasnik na vratima."><img src="img/w-donut.jpg" alt="A doughnut shop with a giant doughnut on the roof."><figcaption><b>Protection</b><span>Shops pay you every week</span></figcaption></figure><figure class="" data-n="8.2" data-s="Zadnja soba: kartaška soba, laboratorija ili štamparija."><img src="img/c-racing.jpg" alt="A corner betting shop."><figcaption><b>Back rooms</b><span>Card room, brothel, lab, numbers</span></figcaption></figure><figure class="" data-n="8.3" data-s="Diskoteka iznutra, puna."><img src="img/w-club.jpg" alt="A disco floor lit in blue and pink."><figcaption><b>Nightclubs</b></figcaption></figure><figure class="" data-n="8.4" data-s="Bioskop, spolja ili sala."><img src="img/shop-print.jpg" alt="A brick street front with yellow shop signs."><figcaption><b>Cinemas</b></figcaption></figure>
+  <div class="head"><h2>Rackets and illegal business</h2><p>Buy a place, fit it out room by room and put it to work.</p></div>
+  <figure class="" data-n="8.5" data-s="Kazino iznutra, stolovi."><img src="img/w-racket.jpg" alt="A corner bar with a neon open sign."><figcaption><b>Casinos</b></figcaption></figure><figure class="" data-n="8.6" data-s="Štab (HQ) iznutra: sef i ekipa koja sedi."><img src="img/shop-laundry.jpg" alt="A laundry with a blue sign."><figcaption><b>Headquarters</b><span>Your safe and your crew</span></figcaption></figure>
+</div></section>
+
+<section class="page port" data-t="The harbor"><div class="in">
+  <figure class="lead" data-n="9.1" data-s="Brod ulazi u luku, dizalice u pozadini. Može snimak. Široka slika, dole levo ide naslov."><video muted loop playsinline autoplay poster="img/c-ship.jpg" src="img/c-ship.mp4" aria-label="A ship moving past the harbor quay."></video><h2>The harbor</h2></figure>
+  <div class="dock"><div><figure class="" data-n="9.2" data-s="Dizalica iznad kontejnera, izbliza. Široka slika."><img src="img/c-crane.jpg" alt="Red harbor cranes over a ship stacked with containers."></figure><p>Ships come in and unload at the quay.</p></div><div><figure class="" data-n="9.3" data-s="Kamion izlazi iz luke, vidi se kapija. Široka slika."><img src="img/n-port.jpg" alt="A container ship at the quay."></figure><p>The union controls the gate.</p></div><div><figure class="" data-n="9.4" data-s="Kamion na utovaru u fabričkom dvorištu. Široka slika."><img src="img/c-yard.jpg" alt="An industrial yard with storage tanks and a truck."></figure><p>Trucks carry the goods to the factories.</p></div><div><figure class="" data-n="9.5" data-s="Tvoji ljudi zaustavljaju kamion na ulici. Široka slika."><img src="img/c-truck.jpg" alt="A box truck crossing a junction."></figure><p>Pay the union, hijack a truck or rob a yard.</p></div></div>
+</div></section>
+
+<section class="page end" data-t="Coming soon"><div class="in">
+  <figure class="bg" data-n="10.1" data-s="Ključna slika igre (key art) preko celog ekrana. Biće jako zatamnjena, preko sredine ide veliki logo."><img src="img/c-dusk.jpg" alt="A row of shops at dusk."></figure>
+  <div class="fin"><img class="biglogo" src="img/logo-flat.png" alt="Gangsters 1987"><h2>Coming soon</h2>
+  <p class="stores"><span class="store">Steam</span><a class="store" href="https://mp3productions.itch.io/gangsters-1987">itch.io</a></p></div>
+  <footer><p>© 2026 MP3 Productions. All rights reserved.</p><p>Gangsters 1987 is a work of fiction. Names, characters, businesses and events are invented, and any resemblance to real people or events is coincidental.</p><p>Steam and itch.io are trademarks of their respective owners.</p></footer>
+</div></section>
 </main>
-<footer><span>Gangsters 1987, by mp3productions</span><span>All pictures are from the game in development.</span></footer>
-<script type="application/json" id="wire">["Quiet. The umbrella factory went on strike. Sunny all week.","No news. A burglar fell asleep in the house he was robbing. Slept well.","No news. City Hall says the pothole on Ninth is now a landmark.","Slow day. The harbor lost a crane. Nobody saw it leave.","Quiet. The coroner is on vacation. Everybody is asked to wait.","Slow night. The parish raised the price of a candle. Prayers still free.","No traffic. The landlord fixed the heating. Tenants fear the worst.","Nothing on the wire. The operator went to lunch in March."]</script>
-<script src="site.js?6"></script>
+<div id="grain"></div><div class="vig"></div>
+<div id="cut"></div>
+<div id="intro"><div class="veil"></div><div class="shade"></div><p class="mark"><img class="rule" src="img/logo-rule.png" alt=""><img class="shot" src="img/logo-bullet.png" alt=""><img class="word" src="img/logo-word.png" alt="Gangsters 1987"></p>
+  <p class="line">The ultimate crime sim</p></div>
+<header>
+  <button id="home" title="Back to the start"><img src="img/logo-flat.png" alt="Gangsters 1987, back to the start"></button>
+  <div class="tools"><button id="replay" aria-label="Play the opening again" title="Play the opening again"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.600-5.900M20 4v5h-5"/></svg></button><button id="menuopen">Menu</button></div>
+</header>
+<nav id="rail" aria-label="Pages"><button id="top" aria-label="First page" title="First page"><svg viewBox="0 0 20 20"><path d="M4 3h12M10 17V7M5.500 11.500 10 7l4.500 4.500"/></svg></button><div id="ticks"></div><button id="end" aria-label="Last page" title="Last page"><svg viewBox="0 0 20 20"><path d="M4 17h12M10 3v10M5.500 8.500 10 13l4.500-4.500"/></svg></button></nav>
+<dialog id="menu" aria-label="Menu">
+  <button id="menuclose">Close</button>
+  <ol id="chapters"></ol>
+  <button id="listopen" lang="sr">Spisak slika</button>
+</dialog>
+<dialog id="list" lang="sr">
+  <form method="dialog"><h2>Spisak slika</h2><button id="listclose">Zatvori</button></form>
+  <p>Samo za tebe, ne ide na sajt. Klikni stavku i stranica te vodi na tu sliku. Snimaj bez natpisa i menija iz igre, najmanje 2000 piksela po širini.</p>
+  <label><input type="checkbox" id="numbers"> Prikaži brojeve na slikama</label>
+  <ol id="shots"></ol>
+</dialog>
+<script>
+{
+const $=id=>document.getElementById(id),root=document.documentElement;
+const box=$('pages'),pages=[...box.children],menu=$('menu'),list=$('list'),cut=$('cut');
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+let now=0,busy=0,last=0,size=0,heading=0;
+root.classList.add('js');
+
+const button=(text,fn)=>{const b=document.createElement('button');b.onclick=fn;if(text)b.textContent=text;return b};
+pages.forEach((p,i)=>{
+  const b=button('',()=>go(i));b.setAttribute('aria-label',p.dataset.t);b.title=p.dataset.t;$('ticks').append(b);
+  const li=document.createElement('li');li.append(button(p.dataset.t,()=>{menu.close();go(i)}));$('chapters').append(li);
+});
+function mark(i){
+  now=i;root.classList.toggle('away',i>0);root.classList.toggle('atend',i===pages.length-1);
+  pages.forEach((p,k)=>p.classList.toggle('on',k===i));
+  for(const set of[$('ticks').children,$('chapters').querySelectorAll('button')])[...set].forEach((b,k)=>k===i?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('top').disabled=i===0;$('end').disabled=i===pages.length-1;
+}
+// the next page slides in; anything further away is a straight cut through black
+function go(i){
+  i=Math.max(0,Math.min(pages.length-1,i));if(i===now&&performance.now()>busy)return;
+  const far=Math.abs(i-now)>1;heading=i;
+  if(still.matches||!far){busy=performance.now()+800;box.scrollTo({top:pages[i].offsetTop,behavior:still.matches?'instant':'smooth'});return}
+  busy=performance.now()+700;cut.classList.add('on');
+  setTimeout(()=>{box.scrollTo({top:pages[i].offsetTop,behavior:'instant'});mark(i);setTimeout(()=>cut.classList.remove('on'),60)},260);
+}
+const end=pages.length-1;
+$('home').onclick=$('top').onclick=()=>go(0);$('end').onclick=()=>go(end);
+$('menuopen').onclick=()=>menu.showModal();$('menuclose').onclick=()=>menu.close();
+$('listopen').onclick=()=>{menu.close();list.showModal()};
+list.onclick=e=>{if(e.target===list)list.close()};
+
+// a page taller than the screen (very low windows) scrolls inside itself before it turns
+function room(d){const p=pages[now],top=box.scrollTop-p.offsetTop;return d>0?p.offsetHeight-box.clientHeight-top>4:top>4}
+
+// one wheel or trackpad gesture turns one page; the tail of the same gesture is ignored
+box.addEventListener('wheel',e=>{
+  if(e.ctrlKey||!e.deltaY)return;
+  const t=performance.now(),a=Math.abs(e.deltaY),d=Math.sign(e.deltaY),fresh=t-last>140||a>size*1.6+8;
+  last=t;size=a;
+  if(t>busy&&room(d))return;
+  e.preventDefault();
+  if(t>busy&&fresh&&a>3)go(now+d);
+},{passive:false});
+
+addEventListener('keydown',e=>{
+  if(list.open||menu.open||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(!lifted){if(e.key!=='Tab')lift();return}
+  const onButton=e.target.closest&&e.target.closest('button');
+  const d={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key]||(e.key===' '&&!onButton?(e.shiftKey?-1:1):0);
+  if(d){if(performance.now()>busy&&room(d))return;e.preventDefault();if(performance.now()>busy)go(now+d)}
+  else if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:end)}
+});
+
+function where(){const y=box.scrollTop+box.clientHeight/2;let i=pages.findIndex(p=>p.offsetTop+p.offsetHeight>y);if(i<0)i=end;if(i!==now)mark(i)}
+box.addEventListener('scroll',where,{passive:true});
+let w=innerWidth,h=innerHeight;
+addEventListener('resize',()=>{if(w===innerWidth&&h===innerHeight)return;w=innerWidth;h=innerHeight;box.scrollTo({top:pages[now].offsetTop,behavior:'instant'})});
+
+// the opening, as on the game's main menu (GameLogo.cs, Tools/logo/HANDOFF.md): the wordmark never moves; the bullet
+// sets off 120 px before the rule, stretched and blurred, and pulls itself together as it lands; the rule and the
+// year are uncovered behind its tail. Meanwhile the black thins over the first page, so the logo sits in the scene.
+// After a few seconds the logo settles into the corner. Any scroll, key or tap sends it on its way sooner.
+const intro=$('intro'),logo=intro.querySelector('.mark'),shot=logo.querySelector('.shot'),rule=logo.querySelector('.rule'),veil=intro.querySelector('.veil');
+let lifted=false,run=0,timer=0;
+const W=660,AT=643.64,BODY=29,DELAY=.12,FLIGHT=.8,RUN=AT+BODY/2+120,mix=(a,b,t)=>a+(b-a)*t;
+const easeOut=x=>{if(x>=1)return 1;let lo=0,hi=1;for(let n=0;n<16;n++){const t=(lo+hi)/2;t*t*(1.74-.74*t)<x?lo=t:hi=t}return lo*lo*(3-2*lo)};
+function pose(at){
+  const px=logo.clientWidth/W,flown=Math.min(1,Math.max(0,(at-DELAY)/FLIGHT)),left=(1-flown)**3,eased=easeOut(flown),first=eased<.6,t=first?eased/.6:(eased-.6)/.4;
+  const sx=first?mix(2,1.25,t):mix(1.25,1,t),sy=first?mix(.8,.95,t):mix(.95,1,t),blur=first?mix(2,.8,t):mix(.8,0,t);
+  const middle=AT-RUN*left*sx,tail=middle-BODY/2*sx,shown=flown>=1?1:Math.min(1,Math.max(0,tail/W));
+  shot.style.transform=`translateX(${(middle-AT)*px}px) scale(${sx},${sy})`;
+  shot.style.filter=blur>.02?`blur(${blur*px}px)`:'none';
+  rule.style.clipPath=`inset(0 ${(1-shown)*100}% 0 0)`;
+  return flown<1;
+}
+const ready=Promise.all([...logo.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
+function play(){
+  const mine=++run;lifted=false;clearTimeout(timer);
+  for(const el of[intro,...intro.children])el.getAnimations().forEach(a=>a.cancel());
+  pages.forEach(p=>p.classList.remove('on'));now=0;box.scrollTo({top:0,behavior:'instant'});
+  root.classList.remove('away','atend');root.classList.add('intro');intro.hidden=false;intro.classList.remove('run');
+  pose(still.matches?9:0);
+  ready.then(()=>{
+    if(mine!==run)return;
+    intro.classList.add('run');timer=setTimeout(lift,3000);
+    if(still.matches)return;
+    veil.animate([{opacity:1},{opacity:.34}],{duration:2200,delay:300,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+    const t0=performance.now(),tick=n=>{if(mine===run&&pose((n-t0)/1000))requestAnimationFrame(tick);else if(mine===run)pose(9)};requestAnimationFrame(tick);
+  });
+}
+function lift(){
+  if(lifted)return;lifted=true;clearTimeout(timer);const mine=run,mine2=()=>mine===run;
+  if(still.matches){mark(0);root.classList.remove('intro');intro.hidden=true;return}
+  // The big logo goes out, then the small one comes in at the corner, easing out. Under a second in all.
+  const out={duration:260,easing:'ease-in',fill:'forwards'},small=$('home').querySelector('img');
+  logo.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(1.03)'}],out);
+  intro.querySelector('.line').animate([{opacity:getComputedStyle(intro.querySelector('.line')).opacity},{opacity:0}],out);
+  for(const el of[veil,intro.querySelector('.shade')])el.animate([{opacity:getComputedStyle(el).opacity},{opacity:0}],{duration:600,easing:'ease-out',fill:'forwards'});
+  setTimeout(()=>{
+    if(!mine2())return;
+    root.classList.remove('intro');mark(0);
+    small.animate([{opacity:0,translate:'0 -12px'},{opacity:1,translate:'0 0'}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'});
+  },240);
+  setTimeout(()=>{if(mine2())intro.hidden=true},640);
+}
+for(const e of['wheel','pointerdown','touchmove'])intro.addEventListener(e,lift,{passive:true});
+$('replay').onclick=play;
+play();
+
+// the shot list, and the picture numbers it refers to
+const numbers=on=>{root.classList.toggle('numbers',on);$('numbers').checked=on};
+$('numbers').onchange=e=>numbers(e.target.checked);
+$('shots').append(...[...document.querySelectorAll('[data-s]')].sort((a,b)=>a.dataset.n-b.dataset.n).map(f=>{
+  const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span'),
+    go1=button('',()=>{list.close();numbers(true);go(pages.indexOf(f.closest('.page')))});
+  b.textContent=f.dataset.n;s.textContent=f.dataset.s;go1.append(b,s);li.append(go1);return li}));
+
+const see=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!still.matches?e.target.play().catch(()=>{}):e.target.pause()));
+document.querySelectorAll('video').forEach(v=>see.observe(v));
+}
+</script>
 </body>
 </html>
