@@ -107,8 +107,17 @@ figure::before{content:attr(data-n);display:none;position:absolute;z-index:3;top
 
 /* 5 guns: one bullet, followed from the barrel to where it ends up */
 .guns .in{grid-template-rows:minmax(0,1fr) auto auto auto;padding-block:0 calc(var(--side)*.75 + 12px)}
-.film{grid-row:1}.film video{object-position:62% 50%}
-.film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d090899 0,#0d090800 22%),linear-gradient(0deg,#0d0908 0,#0d090800 12%)}
+.guns .film{position:absolute;inset:0;z-index:0}.film video{object-position:62% 0}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d090899 0,#0d090800 18%)}
+/* the picture goes out of focus toward the words instead of going black: four blurs, each stronger and lower */
+.haze{--from:58%;position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0d090800 calc(var(--from) - 6%),#0d090833 calc(var(--from) + 14%),#0d09084d)}
+.haze i{position:absolute;inset:0}
+.haze i:nth-child(1){-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);--a:calc(var(--from) - 8%);--b:var(--from)}
+.haze i:nth-child(2){-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);--a:calc(var(--from) - 4%);--b:calc(var(--from) + 5%)}
+.haze i:nth-child(3){-webkit-backdrop-filter:blur(11px);backdrop-filter:blur(11px);--a:calc(var(--from) + 1%);--b:calc(var(--from) + 11%)}
+.haze i:nth-child(4){-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);--a:calc(var(--from) + 6%);--b:calc(var(--from) + 18%)}
+.haze i{-webkit-mask:linear-gradient(180deg,#0000 var(--a),#000 var(--b));mask:linear-gradient(180deg,#0000 var(--a),#000 var(--b))}
+.guns :is(h2,.path,.note){z-index:2;text-shadow:0 1px 3px #0d0908b3,0 0 22px #0d0908cc}.guns :is(h2,.note){position:relative}.guns .note{color:#efe4c9}
 .guns h2{grid-row:2;padding:calc(var(--u)*1.2) var(--side) calc(var(--u)*1.6);font-size:calc(var(--u)*6.6);white-space:nowrap}
 .path{grid-row:3;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:var(--side);--y:calc(var(--u)*1.4)}
 .path::before{content:"";position:absolute;left:0;right:0;top:var(--y);height:2px;background:linear-gradient(90deg,#f6ecd600,#f6ecd6b3 12%,#f6ecd6b3)}
@@ -262,6 +271,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.8em;font-s
 .guns .path li{padding-top:calc(var(--u)*3.2)}.guns .path b{font-size:clamp(24px,calc(var(--u)*3.3),76px)}.guns .note{padding-top:calc(var(--u)*1.3)}
 @media(max-aspect-ratio:1/1){.guns .in{padding-top:0}.guns h2{white-space:normal;font-size:clamp(40px,calc(var(--u)*8),130px);padding-top:14px}.guns .path li{padding-top:0}}
 @media(min-aspect-ratio:1/1){.guns .in{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}.guns .in>*{grid-column:1}.guns .note{grid-row:2;justify-self:end;align-self:end;max-width:29em;padding:0 var(--side) calc(var(--u)*2);text-align:right;text-wrap:balance}}
+:root:has(.guns.on) .vig{opacity:.3}.vig{transition:opacity .5s}
 </style>
 </head>
 <body>
@@ -309,7 +319,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.8em;font-s
 </div></section>
 
 <section class="page guns" data-t="Every bullet is simulated"><div class="in">
-  <figure class="film" data-n="7.1"><video muted loop playsinline preload="none" poster="img/fight.jpg" src="img/fight.mp4" aria-label="A night shootout in the rain by a café terrace, then the street after it: bodies on the pavement and broken shop windows."></video></figure>
+  <figure class="film" data-n="7.1"><video muted loop playsinline preload="none" poster="img/fight.jpg" src="img/fight.mp4" aria-label="A night shootout in the rain by a café terrace, then the street after it: bodies on the pavement and broken shop windows."></video></figure><div class="haze" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <h2>Every bullet is simulated</h2>
   <ol class="path"><li><b>Fired</b></li><li><b>Missed the target</b></li><li><b>Went through a shop window</b></li><li><b>Hit a passer-by</b></li><img class="slug" src="img/bullet.png" alt=""></ol>
   <p class="note">Every caliber has its own weight. A stray bullet can kill anyone, break glass or hit a car.</p>
