@@ -240,6 +240,12 @@ dialog{border:0;color:var(--paper);overscroll-behavior:contain}dialog::backdrop{
 :root:has(.ways.on) #footage{color:#1a1206;text-shadow:none;opacity:.78}
 @media(max-aspect-ratio:1/1){.ways .foot{padding-bottom:26px}}
 .tools{display:none}
+/* the rail: a narrow blurred strip down the right edge, full height (the user, 2026-12-27) */
+#rail{right:0;top:0;bottom:0;transform:none;width:26px;grid-template-rows:auto 1fr auto;background:#0d090859;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#rail>button{width:26px;height:44px;background:none}#rail svg{width:16px}
+#ticks{align-content:center}#ticks button{width:26px;justify-items:center;padding:0}
+#ticks button::before{width:8px;box-shadow:none}#ticks button:hover::before{width:14px}#ticks [aria-current]::before{width:16px;height:3px}
+@media(max-aspect-ratio:1/1){:root:has(.biz.on) #footage{color:#1a1206;text-shadow:none;opacity:.78}}
 </style>
 </head>
 <body>
