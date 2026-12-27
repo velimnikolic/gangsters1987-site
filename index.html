@@ -106,9 +106,10 @@ figure::before{content:attr(data-n);display:none;position:absolute;z-index:3;top
 .points{margin-top:calc(var(--u)*1.8)}.panel .points li{border-color:#ffe3d380}.points li{border-top:1px solid var(--line);padding:calc(var(--u)*.9) 0;font:400 var(--h3)/1.02 var(--cond);text-wrap:balance}
 
 /* 5 guns: one bullet, followed from the barrel to where it ends up */
-.guns{--shade:linear-gradient(0deg,#0d0908 0,#0d0908d9 34%,#0d090800 70%),linear-gradient(110deg,#0d0908e0 5%,#0d090800 60%)}
-.guns .in{grid-template-rows:auto minmax(0,1fr) auto auto;padding-block:calc(var(--side)*1.9) var(--side)}
-.guns h2{padding-inline:var(--side);max-width:9em}
+.guns .in{grid-template-rows:minmax(0,1fr) auto auto auto;padding-block:0 calc(var(--side)*.75 + 12px)}
+.film{grid-row:1}.film video{object-position:62% 50%}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d090899 0,#0d090800 22%),linear-gradient(0deg,#0d0908 0,#0d090800 12%)}
+.guns h2{grid-row:2;padding:calc(var(--u)*1.2) var(--side) calc(var(--u)*1.6);font-size:calc(var(--u)*6.6);white-space:nowrap}
 .path{grid-row:3;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:var(--side);--y:calc(var(--u)*1.4)}
 .path::before{content:"";position:absolute;left:0;right:0;top:var(--y);height:2px;background:linear-gradient(90deg,#f6ecd600,#f6ecd6b3 12%,#f6ecd6b3)}
 .path li{position:relative;padding:calc(var(--u)*4) calc(var(--u)*2) 0 0}
@@ -258,6 +259,9 @@ h1{margin:0;font:inherit;line-height:0}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.8em;font-size:1.15em}footer nav a{color:#f3ead2;padding:.35em 0;text-underline-offset:.25em}
 .js .page:not(.on) .what{opacity:0}.js .what{transition:opacity .6s .2s}
 @media(min-aspect-ratio:1/1){.biglogo{width:min(60vw,calc(var(--u)*44))}.fin{gap:calc(var(--u)*1.5);padding-top:calc(var(--side)*.9);padding-bottom:calc(var(--side)*.5)}.what{max-width:none;font-size:clamp(15px,calc(var(--u)*1.5),28px)}.store{padding-block:.35em}footer{padding:calc(var(--u)*.8) calc(var(--side)*1.3) 30px;gap:.15em}}
+.guns .path li{padding-top:calc(var(--u)*3.2)}.guns .path b{font-size:clamp(24px,calc(var(--u)*3.3),76px)}.guns .note{padding-top:calc(var(--u)*1.3)}
+@media(max-aspect-ratio:1/1){.guns .in{padding-top:0}.guns h2{white-space:normal;font-size:clamp(40px,calc(var(--u)*8),130px);padding-top:14px}.guns .path li{padding-top:0}}
+@media(min-aspect-ratio:1/1){.guns .in{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}.guns .in>*{grid-column:1}.guns .note{grid-row:2;justify-self:end;align-self:end;max-width:29em;padding:0 var(--side) calc(var(--u)*2);text-align:right;text-wrap:balance}}
 </style>
 </head>
 <body>
@@ -305,7 +309,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.8em;font-s
 </div></section>
 
 <section class="page guns" data-t="Every bullet is simulated"><div class="in">
-  <figure class="bg" data-n="7.1"><img src="img/w-fire.jpg" alt="A corner building on fire with a police car in the road."></figure>
+  <figure class="film" data-n="7.1"><video muted loop playsinline preload="none" poster="img/fight.jpg" src="img/fight.mp4" aria-label="A night shootout in the rain by a café terrace, then the street after it: bodies on the pavement and broken shop windows."></video></figure>
   <h2>Every bullet is simulated</h2>
   <ol class="path"><li><b>Fired</b></li><li><b>Missed the target</b></li><li><b>Went through a shop window</b></li><li><b>Hit a passer-by</b></li><img class="slug" src="img/bullet.png" alt=""></ol>
   <p class="note">Every caliber has its own weight. A stray bullet can kill anyone, break glass or hit a car.</p>
@@ -319,7 +323,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.8em;font-s
 
 <section class="page port" data-t="The harbor"><div class="in">
   <figure class="lead" data-n="9.1"><video muted loop playsinline preload="none" poster="img/c-ship.jpg" src="img/c-ship.mp4" aria-label="A ship moving past the harbor quay."></video><h2>The harbor</h2></figure>
-  <div class="dock"><div><figure class="" data-n="9.2"><img src="img/c-crane.jpg" alt="Red harbor cranes over a ship stacked with containers."></figure><p>Ships come in and unload at the quay.</p></div><div><figure class="" data-n="9.3"><img src="img/n-port.jpg" alt="A container ship at the quay."></figure><p>The union controls the gate.</p></div><div><figure class="" data-n="9.4"><img src="img/c-yard.jpg" alt="An industrial yard with storage tanks and a truck."></figure><p>Trucks carry the goods to the factories.</p></div><div><figure class="" data-n="9.5"><img src="img/c-truck.jpg" alt="A box truck crossing a junction."></figure><p>Pay the union, hijack a truck or rob a yard.</p></div></div>
+  <div class="dock"><div><figure class="" data-n="9.2"><video muted loop playsinline preload="none" poster="img/cranes.jpg" src="img/cranes.mp4" aria-label="Red cranes over the harbor quay, seen from above."></video></figure><p>Ships come in and unload at the quay.</p></div><div><figure class="" data-n="9.3"><img src="img/n-port.jpg" alt="A container ship at the quay."></figure><p>The union controls the gate.</p></div><div><figure class="" data-n="9.4"><img src="img/c-yard.jpg" alt="An industrial yard with storage tanks and a truck."></figure><p>Trucks carry the goods to the factories.</p></div><div><figure class="" data-n="9.5"><img src="img/c-truck.jpg" alt="A box truck crossing a junction."></figure><p>Pay the union, hijack a truck or rob a yard.</p></div></div>
 </div></section>
 
 <section class="page end" data-t="Coming soon"><div class="in">
