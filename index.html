@@ -3,18 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gangsters 1987</title>
-<meta name="description" content="A single-player simulation of a crime family and the border city that has to put up with it.">
+<title>Gangsters 1987 | Mafia strategy and crime simulation game</title>
+<meta name="description" content="Run a crime family in a living city of up to 80,000 people. Gangsters 1987 is a single-player mafia strategy and simulation game for Windows and macOS, in development.">
 <link rel="canonical" href="https://gangsters1987.com/">
+<meta property="og:site_name" content="Gangsters 1987">
 <meta property="og:url" content="https://gangsters1987.com/">
-<meta property="og:title" content="Gangsters 1987">
-<meta property="og:description" content="A single-player simulation of a crime family and the border city that has to put up with it.">
+<meta property="og:title" content="Gangsters 1987 | Mafia strategy and crime simulation game">
+<meta property="og:description" content="Run a crime family in a living city of up to 80,000 people. Gangsters 1987 is a single-player mafia strategy and simulation game for Windows and macOS, in development.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gangsters1987.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large,max-video-preview:-1,max-snippet:-1">
 <meta name="theme-color" content="#0d0908">
 <link rel="icon" href="img/icon.png">
-<style>#listopen{display:none}a.store{color:inherit;text-decoration:none}</style>
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://gangsters1987.com/#studio", "name": "MP3 Productions", "url": "https://gangsters1987.com/", "logo": "https://gangsters1987.com/img/icon.png", "sameAs": ["https://mp3productions.itch.io/", "https://www.youtube.com/@gangsters1987game"]}, {"@type": "WebSite", "@id": "https://gangsters1987.com/#site", "name": "Gangsters 1987", "url": "https://gangsters1987.com/", "inLanguage": "en", "publisher": {"@id": "https://gangsters1987.com/#studio"}}, {"@type": "VideoGame", "@id": "https://gangsters1987.com/#game", "name": "Gangsters 1987", "url": "https://gangsters1987.com/", "description": "Run a crime family in a living city of up to 80,000 people. Gangsters 1987 is a single-player mafia strategy and simulation game for Windows and macOS, in development.", "image": "https://gangsters1987.com/img/social.jpg", "inLanguage": "en", "genre": ["Strategy", "Simulation"], "playMode": "https://schema.org/SinglePlayer", "gamePlatform": ["Windows", "macOS"], "operatingSystem": "Windows, macOS", "applicationCategory": "Game", "author": {"@id": "https://gangsters1987.com/#studio"}, "publisher": {"@id": "https://gangsters1987.com/#studio"}, "sameAs": ["https://mp3productions.itch.io/gangsters-1987"]}]}</script>
+<style>a.store{color:inherit;text-decoration:none}</style>
 <meta name="claude:search" content="Website for the game Gangsters 1987. It opens on the logo, which settles into the corner, then nine full-screen pages and a closing page with the stores on what the game simulates: the living city, ways to play, the drug trade, witnesses and courts, police descriptions, the newspaper, ballistics, rackets and illegal businesses, and the harbor. Dark cinematic poster look that moves one screen at a time. Also: game landing page, feature tour, mafia strategy game.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=League+Gothic&family=PT+Serif:ital@0;1&family=UnifrakturCook:wght@700&family=Sofia+Sans:wght@400;600;700&display=swap">
 <style>
@@ -246,25 +253,30 @@ dialog{border:0;color:var(--paper);overscroll-behavior:contain}dialog::backdrop{
 #ticks{align-content:center}#ticks button{width:26px;justify-items:center;padding:0}
 #ticks button::before{width:8px;box-shadow:none}#ticks button:hover::before{width:14px}#ticks [aria-current]::before{width:16px;height:3px}
 @media(max-aspect-ratio:1/1){:root:has(.biz.on) #footage{color:#1a1206;text-shadow:none;opacity:.78}}
+h1{margin:0;font:inherit;line-height:0}
+.what{max-width:34em;margin:0;font-size:clamp(16px,calc(var(--u)*1.7),30px);line-height:1.4;text-wrap:balance}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.8em;font-size:1.15em}footer nav a{color:#f3ead2;padding:.35em 0;text-underline-offset:.25em}
+.js .page:not(.on) .what{opacity:0}.js .what{transition:opacity .6s .2s}
+@media(min-aspect-ratio:1/1){.biglogo{width:min(60vw,calc(var(--u)*44))}.fin{gap:calc(var(--u)*1.5);padding-top:calc(var(--side)*.9);padding-bottom:calc(var(--side)*.5)}.what{max-width:none;font-size:clamp(15px,calc(var(--u)*1.5),28px)}.store{padding-block:.35em}footer{padding:calc(var(--u)*.8) calc(var(--side)*1.3) 30px;gap:.15em}}
 </style>
 </head>
 <body>
 <main id="pages" tabindex="-1">
 
 <section class="page city" data-t="A living city"><div class="in">
-  <figure class="bg" data-n="1.1" data-s="Široka ulica po danu, puna ljudi: radnje, autobus, auta. Može snimak od desetak sekundi. Preko celog ekrana; levo i desno ide tekst, sredina ostaje čista."><video muted loop playsinline autoplay poster="img/city.jpg" src="img/city.mp4" aria-label="City streets in the game at night: people on the pavement, cars, the el line."></video></figure>
+  <figure class="bg" data-n="1.1"><video preload="auto" muted loop playsinline autoplay poster="img/city.jpg" src="img/city.mp4" aria-label="City streets in the game at night: people on the pavement, cars, the el line."></video></figure>
   <p class="count"><b>80,000</b><span>people. Each one has a name, a face, a job and a home.</span></p>
   <div class="town"><h2>A living city</h2><ul class="runs"><li><b>Buses and trains</b><span>run on a timetable</span></li><li><b>Garbage trucks</b><span>work their routes</span></li><li><b>Shops</b><span>open, close and go broke</span></li><li><b>Factories</b><span>get their goods from the harbor</span></li><li><b>Fear</b><span>spreads from block to block</span></li><li><b>Your name</b><span>good or bad, it spreads too</span></li></ul></div>
 </div></section>
 
 <section class="page ways" data-t="Play it your way"><div class="in">
   <h2>Play it your way</h2>
-  <div class="trio"><figure class="" data-n="2.1" data-s="Uspravna slika: tvoji ljudi sa maskama pljačkaju dilera, radnju ili banku."><img src="img/c-bank.jpg" alt="A bank building on a downtown corner."><figcaption><b>Stick-up crew</b><span>Rob dealers, bag men, shops and banks. Hold no territory.</span></figcaption></figure><figure class="" data-n="2.2" data-s="Uspravna slika: mirna ulica noću, tvoj čovek neprimetan među prolaznicima."><img src="img/c-dusk.jpg" alt="A row of shops at dusk."><figcaption><b>Stay unknown</b><span>Declare no war. Nobody knows who you are.</span></figcaption></figure><figure class="" data-n="2.3" data-s="Uspravna slika: otvoren rat, ekipa sa oružjem na ulici ili požar."><img src="img/n-dusk.jpg" alt="A street of shops at dusk."><figcaption><b>Run the city</b><span>Take it block by block, in the open.</span></figcaption></figure></div>
+  <div class="trio"><figure class="" data-n="2.1"><img src="img/c-bank.jpg" alt="A bank building on a downtown corner."><figcaption><b>Stick-up crew</b><span>Rob dealers, bag men, shops and banks. Hold no territory.</span></figcaption></figure><figure class="" data-n="2.2"><img src="img/c-dusk.jpg" alt="A row of shops at dusk."><figcaption><b>Stay unknown</b><span>Declare no war. Nobody knows who you are.</span></figcaption></figure><figure class="" data-n="2.3"><img src="img/n-dusk.jpg" alt="A street of shops at dusk."><figcaption><b>Run the city</b><span>Take it block by block, in the open.</span></figcaption></figure></div>
   <p class="foot">At the start nobody knows who runs what. You have to find out.</p>
 </div></section>
 
 <section class="page drugs" data-t="The drug trade"><div class="in">
-  <figure class="bg" data-n="3.1" data-s="Preko celog ekrana: diler na ćošku noću, kupci oko njega. Gore levo ide naslov, dole ide red teksta."><img src="img/w-corner.jpg" alt="A street corner at night."></figure>
+  <figure class="bg" data-n="3.1"><img src="img/w-corner.jpg" alt="A street corner at night."></figure>
   <h2>The drug trade</h2>
   <ul class="says"><li>Addicts start on light drugs and move to harder ones.</li><li>When the money runs out they buy cheaper, harder drugs.</li><li>A cocaine user who loses his job ends up on crack.</li><li>Word about good product spreads, and they leave their dealer for yours.</li></ul>
   <ol class="route"><li><b>Supplier</b><span>Colombian or Mexican</span></li><li><b>Pickup</b><span>by ship, or by car across the border</span></li><li><b>Stash and lab</b><span>store it and cook it</span></li><li><b>Street</b><span>every block gets its own supply</span></li></ol>
@@ -273,11 +285,11 @@ dialog{border:0;color:var(--paper);overscroll-behavior:contain}dialog::backdrop{
 <section class="page law" data-t="Witnesses and the law"><div class="in">
   <div class="panel"><h2>Witnesses and the law</h2>
   <ul class="points"><li>Anyone on the street can be a witness.</li><li>Witnesses describe you to the police.</li><li>Trials are played out in court, in front of a jury.</li><li>Hire a lawyer, post bail, or lean on the witness.</li></ul></div>
-  <figure class="" data-n="4.1" data-s="Uspravna ili kvadratna slika: sudnica, sudija, porota, optuženi."><img src="img/street-p.jpg" alt="A shopping street with people outside the shops."></figure>
+  <figure class="" data-n="4.1"><img src="img/street-p.jpg" alt="A shopping street with people outside the shops."></figure>
 </div></section>
 
 <section class="page looks" data-t="What the witness saw"><div class="in">
-  <figure class="" data-n="5.1" data-s="Uspravna ili kvadratna slika: tvoj čovek izbliza, vidi se jakna, tetovaža, oružje, auto iza njega."><img src="img/hero-p.jpg" alt="Three men of a crew standing in front of a car."></figure>
+  <figure class="" data-n="5.1"><img src="img/hero-p.jpg" alt="Three men of a crew standing in front of a car."></figure>
   <div class="side"><h2>What the witness saw</h2>
   <p class="stmt"><b>Witness statement</b>Male, about thirty. <mark>Red jacket</mark>. <mark>Tattoo on the left arm</mark>. <mark>No mask</mark>. He carried a <mark>pistol</mark> and left in a <mark>blue sedan</mark>.</p>
   <p class="after">Change the clothes, cover the tattoo, wear a mask, repaint the car. The description no longer fits.</p></div>
@@ -288,33 +300,34 @@ dialog{border:0;color:var(--paper);overscroll-behavior:contain}dialog::backdrop{
   <ul class="points"><li>Reporters walk the city and photograph what they find.</li><li>The morning paper is on sale at six.</li><li>Pay the editor to keep your name out.</li><li>Threaten a reporter and his photo is pulled.</li></ul></div>
   <div class="sheet"><p class="mast">The Evening Trumpet</p><p class="date"><span>Monday, January 5, 1987</span><span>City edition</span><span>25¢</span></p>
   <h3>Two shot dead downtown</h3>
-  <div class="story"><figure class="" data-n="6.1" data-s="Fotografija kakvu snimi reporter na licu mesta: tela, policija, okupljeni ljudi. Štampa se crno-belo u novinama."><img src="img/n-fire2.jpg" alt="A burning corner shop with a fire engine."></figure><div><p class="deck">Witnesses name a family. Police step up patrols in the quarter.</p>
+  <div class="story"><figure class="" data-n="6.1"><img src="img/n-fire2.jpg" alt="A burning corner shop with a fire engine."></figure><div><p class="deck">Witnesses name a family. Police step up patrols in the quarter.</p>
   <div class="briefs"><div><b>Faces in print</b><span>Police and rivals learn every face the paper prints.</span></div><div><b>Five days of heat</b><span>A family named in a story is policed harder for five days.</span></div><div><b>Extra edition</b><span>A dead boss, policeman or reporter brings out an extra.</span></div></div></div></div></div>
 </div></section>
 
 <section class="page guns" data-t="Every bullet is simulated"><div class="in">
-  <figure class="bg" data-n="7.1" data-s="Preko celog ekrana: pucnjava na ulici, razbijen izlog, pogođen auto, prolaznici beže. Donja trećina ostaje mirna, tu ide putanja metka."><img src="img/w-fire.jpg" alt="A corner building on fire with a police car in the road."></figure>
+  <figure class="bg" data-n="7.1"><img src="img/w-fire.jpg" alt="A corner building on fire with a police car in the road."></figure>
   <h2>Every bullet is simulated</h2>
   <ol class="path"><li><b>Fired</b></li><li><b>Missed the target</b></li><li><b>Went through a shop window</b></li><li><b>Hit a passer-by</b></li><img class="slug" src="img/bullet.png" alt=""></ol>
   <p class="note">Every caliber has its own weight. A stray bullet can kill anyone, break glass or hit a car.</p>
 </div></section>
 
 <section class="page biz" data-t="Rackets and illegal business"><div class="in">
-  <figure class="" data-n="8.1" data-s="Radnja koja plaća reket, spreda, vlasnik na vratima."><img src="img/w-donut.jpg" alt="A doughnut shop with a giant doughnut on the roof."><figcaption><b>Protection</b><span>Shops pay you every week</span></figcaption></figure><figure class="" data-n="8.2" data-s="Zadnja soba: kartaška soba, laboratorija ili štamparija."><img src="img/c-racing.jpg" alt="A corner betting shop."><figcaption><b>Back rooms</b><span>Card room, brothel, lab, numbers</span></figcaption></figure><figure class="" data-n="8.3" data-s="Diskoteka iznutra, puna."><img src="img/club.jpg" alt="A nightclub seen from above: a lit dance floor, the bar and a queue at the door."><figcaption><b>Nightclubs</b></figcaption></figure><figure class="" data-n="8.4" data-s="Bioskop, spolja ili sala."><video muted loop playsinline autoplay poster="img/cinema.jpg" src="img/cinema.mp4" aria-label="A cinema hall seen from above: the film on the screen and people in the seats."></video><figcaption><b>Cinemas</b></figcaption></figure>
+  <figure class="" data-n="8.1"><img src="img/w-donut.jpg" alt="A doughnut shop with a giant doughnut on the roof."><figcaption><b>Protection</b><span>Shops pay you every week</span></figcaption></figure><figure class="" data-n="8.2"><img src="img/c-racing.jpg" alt="A corner betting shop."><figcaption><b>Back rooms</b><span>Card room, brothel, lab, numbers</span></figcaption></figure><figure class="" data-n="8.3"><img src="img/club.jpg" alt="A nightclub seen from above: a lit dance floor, the bar and a queue at the door."><figcaption><b>Nightclubs</b></figcaption></figure><figure class="" data-n="8.4"><video muted loop playsinline preload="none" poster="img/cinema.jpg" src="img/cinema.mp4" aria-label="A cinema hall seen from above: the film on the screen and people in the seats."></video><figcaption><b>Cinemas</b></figcaption></figure>
   <div class="head"><h2>Rackets and illegal business</h2><p>Buy a place, fit it out room by room and put it to work.</p></div>
-  <figure class="" data-n="8.5" data-s="Kazino iznutra, stolovi."><img src="img/w-racket.jpg" alt="A corner bar with a neon open sign."><figcaption><b>Casinos</b></figcaption></figure><figure class="" data-n="8.6" data-s="Štab (HQ) iznutra: sef i ekipa koja sedi."><img src="img/shop-laundry.jpg" alt="A laundry with a blue sign."><figcaption><b>Headquarters</b><span>Your safe and your crew</span></figcaption></figure>
+  <figure class="" data-n="8.5"><img src="img/w-racket.jpg" alt="A corner bar with a neon open sign."><figcaption><b>Casinos</b></figcaption></figure><figure class="" data-n="8.6"><img src="img/shop-laundry.jpg" alt="A laundry with a blue sign."><figcaption><b>Headquarters</b><span>Your safe and your crew</span></figcaption></figure>
 </div></section>
 
 <section class="page port" data-t="The harbor"><div class="in">
-  <figure class="lead" data-n="9.1" data-s="Brod ulazi u luku, dizalice u pozadini. Može snimak. Široka slika, dole levo ide naslov."><video muted loop playsinline autoplay poster="img/c-ship.jpg" src="img/c-ship.mp4" aria-label="A ship moving past the harbor quay."></video><h2>The harbor</h2></figure>
-  <div class="dock"><div><figure class="" data-n="9.2" data-s="Dizalica iznad kontejnera, izbliza. Široka slika."><img src="img/c-crane.jpg" alt="Red harbor cranes over a ship stacked with containers."></figure><p>Ships come in and unload at the quay.</p></div><div><figure class="" data-n="9.3" data-s="Kamion izlazi iz luke, vidi se kapija. Široka slika."><img src="img/n-port.jpg" alt="A container ship at the quay."></figure><p>The union controls the gate.</p></div><div><figure class="" data-n="9.4" data-s="Kamion na utovaru u fabričkom dvorištu. Široka slika."><img src="img/c-yard.jpg" alt="An industrial yard with storage tanks and a truck."></figure><p>Trucks carry the goods to the factories.</p></div><div><figure class="" data-n="9.5" data-s="Tvoji ljudi zaustavljaju kamion na ulici. Široka slika."><img src="img/c-truck.jpg" alt="A box truck crossing a junction."></figure><p>Pay the union, hijack a truck or rob a yard.</p></div></div>
+  <figure class="lead" data-n="9.1"><video muted loop playsinline preload="none" poster="img/c-ship.jpg" src="img/c-ship.mp4" aria-label="A ship moving past the harbor quay."></video><h2>The harbor</h2></figure>
+  <div class="dock"><div><figure class="" data-n="9.2"><img src="img/c-crane.jpg" alt="Red harbor cranes over a ship stacked with containers."></figure><p>Ships come in and unload at the quay.</p></div><div><figure class="" data-n="9.3"><img src="img/n-port.jpg" alt="A container ship at the quay."></figure><p>The union controls the gate.</p></div><div><figure class="" data-n="9.4"><img src="img/c-yard.jpg" alt="An industrial yard with storage tanks and a truck."></figure><p>Trucks carry the goods to the factories.</p></div><div><figure class="" data-n="9.5"><img src="img/c-truck.jpg" alt="A box truck crossing a junction."></figure><p>Pay the union, hijack a truck or rob a yard.</p></div></div>
 </div></section>
 
 <section class="page end" data-t="Coming soon"><div class="in">
-  <figure class="bg" data-n="10.1" data-s="Ključna slika igre (key art) preko celog ekrana. Biće jako zatamnjena, preko sredine ide veliki logo."><img src="img/c-dusk.jpg" alt="A row of shops at dusk."></figure>
+  <figure class="bg" data-n="10.1"><img src="img/c-dusk.jpg" alt="A row of shops at dusk."></figure>
   <div class="fin"><img class="biglogo" src="img/logo-flat.png" alt="Gangsters 1987"><h2>Coming soon</h2>
+  <p class="what">A single-player mafia strategy and crime simulation game for Windows and macOS, set in a border city in 1987.</p>
   <p class="stores"><span class="store">Steam</span><a class="store" href="https://mp3productions.itch.io/gangsters-1987">itch.io</a></p></div>
-  <footer><p>© 2026 MP3 Productions. All rights reserved.</p><p>Gangsters 1987 is a work of fiction. Names, characters, businesses and events are invented, and any resemblance to real people or events is coincidental.</p><p>Steam and itch.io are trademarks of their respective owners.</p></footer>
+  <footer><nav aria-label="More about the game"><a href="features.html">All features</a><a href="guide.html">Game guide</a><a href="https://www.youtube.com/@gangsters1987game">YouTube</a></nav><p>© 2026 MP3 Productions. All rights reserved.</p><p>Gangsters 1987 is a work of fiction. Names, characters, businesses and events are invented, and any resemblance to real people or events is coincidental.</p><p>Steam and itch.io are trademarks of their respective owners.</p></footer>
 </div></section>
 </main>
 <div id="grain"></div><div class="vig"></div>
@@ -323,25 +336,18 @@ dialog{border:0;color:var(--paper);overscroll-behavior:contain}dialog::backdrop{
 <div id="intro"><div class="veil"></div><div class="shade"></div><p class="mark"><img class="rule" src="img/logo-rule.png" alt=""><img class="shot" src="img/logo-bullet.png" alt=""><img class="word" src="img/logo-word.png" alt="Gangsters 1987"></p>
   <p class="line">The ultimate crime sim</p></div>
 <header>
-  <button id="home" title="Back to the start"><img src="img/logo-flat.png" alt="Gangsters 1987, back to the start"></button>
+  <h1><button id="home" title="Back to the start"><img src="img/logo-flat.png" alt="Gangsters 1987, back to the start"></button></h1>
   <div class="tools"><button id="replay" aria-label="Play the opening again" title="Play the opening again"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.600-5.900M20 4v5h-5"/></svg></button><button id="menuopen">Menu</button></div>
 </header>
 <nav id="rail" aria-label="Pages"><button id="top" aria-label="First page" title="First page"><svg viewBox="0 0 20 20"><path d="M4 3h12M10 17V7M5.500 11.500 10 7l4.500 4.500"/></svg></button><div id="ticks"></div><button id="end" aria-label="Last page" title="Last page"><svg viewBox="0 0 20 20"><path d="M4 17h12M10 3v10M5.500 8.500 10 13l4.500-4.500"/></svg></button></nav>
 <dialog id="menu" aria-label="Menu">
   <button id="menuclose">Close</button>
   <ol id="chapters"></ol>
-  <button id="listopen" lang="sr">Spisak slika</button>
-</dialog>
-<dialog id="list" lang="sr">
-  <form method="dialog"><h2>Spisak slika</h2><button id="listclose">Zatvori</button></form>
-  <p>Samo za tebe, ne ide na sajt. Klikni stavku i stranica te vodi na tu sliku. Snimaj bez natpisa i menija iz igre, najmanje 2000 piksela po širini.</p>
-  <label><input type="checkbox" id="numbers"> Prikaži brojeve na slikama</label>
-  <ol id="shots"></ol>
 </dialog>
 <script>
 {
 const $=id=>document.getElementById(id),root=document.documentElement;
-const box=$('pages'),pages=[...box.children],menu=$('menu'),list=$('list'),cut=$('cut');
+const box=$('pages'),pages=[...box.children],menu=$('menu'),cut=$('cut');
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 let now=0,busy=0,last=0,size=0,heading=0;
 root.classList.add('js');
@@ -368,8 +374,6 @@ function go(i){
 const end=pages.length-1;
 $('home').onclick=$('top').onclick=()=>go(0);$('end').onclick=()=>go(end);
 $('menuopen').onclick=()=>menu.showModal();$('menuclose').onclick=()=>menu.close();
-$('listopen').onclick=()=>{menu.close();list.showModal()};
-list.onclick=e=>{if(e.target===list)list.close()};
 
 // a page taller than the screen (very low windows) scrolls inside itself before it turns
 function room(d){const p=pages[now],top=box.scrollTop-p.offsetTop;return d>0?p.offsetHeight-box.clientHeight-top>4:top>4}
@@ -385,7 +389,7 @@ box.addEventListener('wheel',e=>{
 },{passive:false});
 
 addEventListener('keydown',e=>{
-  if(list.open||menu.open||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(menu.open||e.altKey||e.ctrlKey||e.metaKey)return;
   if(!lifted){if(e.key!=='Tab')lift();return}
   const onButton=e.target.closest&&e.target.closest('button');
   const d={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key]||(e.key===' '&&!onButton?(e.shiftKey?-1:1):0);
@@ -448,14 +452,6 @@ function lift(){
 for(const e of['wheel','pointerdown','touchmove'])intro.addEventListener(e,lift,{passive:true});
 $('replay').onclick=play;
 play();
-
-// the shot list, and the picture numbers it refers to
-const numbers=on=>{root.classList.toggle('numbers',on);$('numbers').checked=on};
-$('numbers').onchange=e=>numbers(e.target.checked);
-$('shots').append(...[...document.querySelectorAll('[data-s]')].sort((a,b)=>a.dataset.n-b.dataset.n).map(f=>{
-  const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span'),
-    go1=button('',()=>{list.close();numbers(true);go(pages.indexOf(f.closest('.page')))});
-  b.textContent=f.dataset.n;s.textContent=f.dataset.s;go1.append(b,s);li.append(go1);return li}));
 
 const see=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!still.matches?e.target.play().catch(()=>{}):e.target.pause()));
 document.querySelectorAll('video').forEach(v=>see.observe(v));
