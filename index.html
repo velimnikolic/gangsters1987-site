@@ -71,7 +71,7 @@ figure::before{content:attr(data-n);display:none;position:absolute;z-index:3;top
 .intro header,.intro #rail{opacity:0;visibility:hidden}header,#rail{transition:opacity .35s ease-out}
 
 /* 1 city: the number is the picture */
-.city{--haze:163deg;--from:37%}
+.city{--from:72%}
 .city .in{grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;padding:calc(var(--side)*1.9) calc(var(--side)*1.3) var(--side) var(--side);column-gap:var(--side)}
 .count{grid-area:1/1/3/2;align-self:end;display:flex;align-items:flex-end;gap:calc(var(--u)*2.2)}
 .count b{flex:none;font-size:clamp(84px,calc(var(--u)*15),340px);line-height:.76;color:var(--sign);margin-left:-.03em}.count span{max-width:13em;padding-bottom:.1em;font-size:clamp(17px,calc(var(--u)*2),38px);text-wrap:balance}
@@ -91,7 +91,7 @@ figure::before{content:attr(data-n);display:none;position:absolute;z-index:3;top
 .foot{padding:calc(var(--side)*.42) var(--side);background:var(--sign);color:var(--ink);font:400 var(--h3)/1 var(--cond)}
 
 /* 3 drugs: the route runs along the bottom */
-.drugs{--haze:208deg;--from:35%}
+.drugs{--from:67%}
 .drugs .in{grid-template-rows:auto minmax(0,1fr) auto;padding:calc(var(--side)*1.9) calc(var(--side)*1.3) var(--side) var(--side)}
 .says{margin-top:calc(var(--u)*2.2);max-width:46em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9em 2.2em;align-content:start}.says li{padding:.3em 0 .3em 1em;border-left:3px solid var(--sign);text-wrap:balance}
 .route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -107,7 +107,7 @@ figure::before{content:attr(data-n);display:none;position:absolute;z-index:3;top
 
 /* 5 guns: one bullet, followed from the barrel to where it ends up */
 .guns .in{grid-template-rows:minmax(0,1fr) auto auto auto;padding-block:0 calc(var(--side)*.75 + 12px)}
-.guns{--from:58%}.guns .film{position:absolute;inset:0;z-index:0}.film :is(video,canvas){object-position:62% 0}
+.guns{--from:67%}.guns .film{position:absolute;inset:0;z-index:0}.film :is(video,canvas){object-position:62% 0}
 .guns :is(h2,.path,.note){z-index:2;text-shadow:0 1px 3px #0d0908b3,0 0 22px #0d0908cc}.guns :is(h2,.note){position:relative}.guns .note{color:#efe4c9}
 .guns h2{grid-row:2;padding:calc(var(--u)*1.2) var(--side) calc(var(--u)*1.6);font-size:calc(var(--u)*6.6);white-space:nowrap}
 .path{grid-row:3;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:var(--side);--y:calc(var(--u)*1.4)}
@@ -125,7 +125,7 @@ figure::before{content:attr(data-n);display:none;position:absolute;z-index:3;top
 
 /* 7 harbor: the ship above, the dock below */
 .port .in{grid-template-rows:minmax(0,1fr) auto}
-.lead{--haze:214deg;--from:66%}
+.lead{--from:80%}
 .lead h2{position:absolute;z-index:2;left:var(--side);bottom:.24em}
 .dock{background:#10302a;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*2.2);padding:calc(var(--u)*2.2) calc(var(--side)*1.3) calc(var(--side)*.8) var(--side)}
 .dock figure{height:calc(var(--u)*10.5)}.dock p{margin-top:.5em;font:400 var(--h3)/1.02 var(--cond);text-wrap:balance}
@@ -140,7 +140,7 @@ mark{background:var(--sign);color:inherit;padding:.1em .3em;white-space:nowrap}
 .after{color:var(--dim)}
 
 /* the last page: the logo again, where it is coming, and the small print */
-.end{--from:-20%;--tint:#0d090885}
+.end{--from:80%;--shade:#0d090899}
 .end .in{grid-template-rows:minmax(0,1fr) auto}
 .fin{display:grid;justify-items:center;align-content:center;gap:calc(var(--u)*2.4);padding:calc(var(--side)*1.4) var(--side) var(--side);text-align:center}
 .biglogo{display:block;width:min(74vw,calc(var(--u)*58));height:auto}
@@ -220,7 +220,7 @@ dialog{border:0;color:var(--paper);overscroll-behavior:contain}dialog::backdrop{
  header{padding:12px 10px 0 var(--side)}#home{--lw:clamp(104px,21vw,190px)}
  #rail{right:0;background:#0d090870}#rail>button{width:30px;height:44px;background:#0d0908b0}#ticks button{width:30px;height:15px;justify-items:end;padding-right:3px}#ticks button::before{width:6px;box-shadow:0 0 0 1px #0d090866}#ticks [aria-current]::before{width:14px}
  #chapters,#shots{columns:1}#menu{padding-top:70px}
- .city{--haze:180deg;--from:44%}
+ .city{--from:55%}
  .city .in{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr);padding:76px 34px var(--side) var(--side)}
  .count{grid-area:2/1;gap:12px}.count b{font-size:clamp(70px,calc(var(--u)*16),220px)}
  .town{grid-area:3/1;width:auto;justify-self:stretch;margin-top:20px}.town h2{font-size:clamp(30px,calc(var(--u)*5),90px);margin-bottom:10px}.runs{gap:7px}.runs b{font-size:clamp(21px,calc(var(--u)*3.2),56px)}
@@ -264,17 +264,18 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.8em;font-s
 @media(min-aspect-ratio:1/1){.guns .in{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}.guns .in>*{grid-column:1}.guns .note{grid-row:2;justify-self:end;align-self:end;max-width:29em;padding:0 var(--side) calc(var(--u)*2);text-align:right;text-wrap:balance}}
 .vig{opacity:.35}
 /* words over a picture carry their own soft shadow, so the picture need not go dark for them */
-.city :is(.count,.town),.drugs :is(h2,.says,.route),.ways h2,.lead h2,figcaption,.end :is(.fin,footer){text-shadow:0 1px 3px #0d0908b3,0 0 22px #0d0908cc}
-@media(max-aspect-ratio:1/1){.drugs{--haze:180deg;--from:4%}.drugs .soft2{display:none}.lead{--haze:180deg;--from:76%}.ways figure{--top:-30%}}
+.city :is(.count,.town),.drugs :is(h2,.says,.route),.ways h2,.lead h2,figcaption,.end :is(.fin,footer){text-shadow:0 1px 3px #0d0908e6,0 0 10px #0d0908cc,0 0 26px #0d0908cc}
+.city .runs span,.drugs .route span{color:#efe4c9}
+@media(max-aspect-ratio:1/1){.drugs{--from:70%}.lead{--from:84%}}
 /* The picture goes out of focus toward the words instead of going black. page.js lays two small blurred copies of the
    picture over it (soft1 mild, soft2 strong); they fade in along --haze from --from. Far cheaper than backdrop-filter. */
 canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 figure{--dir:var(--haze,180deg);--at:var(--from,120%);--t:var(--top,-30%)}
-figure:has(>figcaption){--dir:180deg;--at:calc(100% - var(--cap,38%) + 1.4em)}
-.ways figure{--top:26%}
-.soft1{--a:-8%;--b:4%;--c:6%;--d:-6%}.soft2{--a:0%;--b:16%;--c:-2%;--d:-18%}
+figure:has(>figcaption){--dir:180deg;--at:calc(100% - var(--cap,38%) + 4.2em)}
+.soft1{--a:-4%;--b:5%;--c:6%;--d:-6%}.soft2{--a:2%;--b:14%;--c:-2%;--d:-18%}
 .soft1,.soft2{-webkit-mask:linear-gradient(var(--dir),#0000 calc(var(--at) + var(--a)),#000 calc(var(--at) + var(--b))),linear-gradient(180deg,#000 calc(var(--t) + var(--d)),#0000 calc(var(--t) + var(--c)));mask:linear-gradient(var(--dir),#0000 calc(var(--at) + var(--a)),#000 calc(var(--at) + var(--b))),linear-gradient(180deg,#000 calc(var(--t) + var(--d)),#0000 calc(var(--t) + var(--c)))}
 figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--dir),#0d090800 calc(var(--at) - 6%),var(--tint,#0d090840) calc(var(--at) + 14%)),linear-gradient(180deg,var(--tint,#0d090840) var(--t),#0d090800 calc(var(--t) + 12%))}
+.says li{font-weight:600;color:#fbf3df}
 </style>
 </head>
 <body>
