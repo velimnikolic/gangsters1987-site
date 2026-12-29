@@ -115,7 +115,6 @@ figure::before{content:attr(data-n);display:none;position:absolute;z-index:3;top
 .path li{position:relative;padding:calc(var(--u)*4) calc(var(--u)*2) 0 0}
 .path li::before{content:"";position:absolute;left:0;top:calc(var(--y) - 7px);width:16px;height:16px;border-radius:50%;background:var(--sign)}
 .path b{font-size:clamp(27px,calc(var(--u)*4.4),100px)}
-.slug{position:absolute;top:calc(var(--y) - var(--u)*1.1);left:calc(var(--side) + (100% - 2*var(--side))*.75 + 24px);width:calc(var(--u)*4.4);min-width:44px}
 .note{grid-row:4;padding:calc(var(--u)*2.6) var(--side) 0;max-width:46em;color:var(--dim)}
 
 /* 6 business: a wall of places, one yellow sign among them */
@@ -181,7 +180,6 @@ footer p{max-width:70em}
  .js .page:not(.on) :is(.count,.runs li,.says li,.route li,.points li,.path li,.note,.foot,.head p,.dock>div,.stmt,.sheet,.after,.biglogo,.stores,footer,.trio figcaption){opacity:0;translate:0 30px;transition-duration:.2s}
  .js .on :is(.count,.note,.foot,.head p,.stmt,.sheet){transition-delay:.15s}.js .on .after{transition-delay:.3s}.js .on .stores{transition-delay:.25s}.js .on footer{transition-delay:.4s}
  .js .on :is(.runs,.says,.route,.points,.path,.dock,.trio)>:nth-child(1){transition-delay:.15s}.js .on :is(.runs,.says,.route,.points,.path,.dock,.trio)>:nth-child(2){transition-delay:.23s}.js .on :is(.runs,.says,.route,.points,.path,.dock,.trio)>:nth-child(3){transition-delay:.31s}.js .on :is(.runs,.says,.route,.points,.path,.dock)>:nth-child(4){transition-delay:.39s}.js .on .runs>:nth-child(n+5){transition-delay:.47s}
- .js .guns:not(.on) .slug{opacity:0}.guns.on .slug{animation:shot 1.5s .5s cubic-bezier(.2,.5,.25,1) both}@keyframes shot{from{transform:translateX(-100vw)}}
  #cut{transition:opacity .24s}
 }
 
@@ -231,7 +229,7 @@ dialog{border:0;color:var(--paper);overscroll-behavior:contain}dialog::backdrop{
  .says{grid-template-columns:minmax(0,1fr);gap:.45em}.says li{padding-block:.2em}
  .law .in{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}.law figure{grid-row:1}.panel{padding:18px 34px var(--side) var(--side)}.points{margin-top:12px}.points li{padding:8px 0}
  .path{grid-template-columns:minmax(0,1fr);padding-left:calc(var(--side) + 26px);gap:10px}.path::before{left:calc(var(--side) + 7px);right:auto;top:0;bottom:0;width:2px;height:auto;background:#f6ecd6b3}
- .path li{padding:0}.path li::before{left:-26px;top:.25em}.path b{font-size:clamp(26px,calc(var(--u)*4.6),90px)}.slug{display:none}.note{padding-right:34px}
+ .path li{padding:0}.path li::before{left:-26px;top:.25em}.path b{font-size:clamp(26px,calc(var(--u)*4.6),90px)}.note{padding-right:34px}
  .biz .in{grid-template:repeat(3,minmax(0,1fr)) auto/repeat(2,minmax(0,1fr))}.head{grid-area:4/1/5/3;padding:16px 34px var(--side) var(--side)}.head p{margin-top:.4em}
  figcaption{padding:2.4em 10px 9px}figcaption b{font-size:clamp(26px,calc(var(--u)*4.4),80px)}figcaption span{margin-top:.1em}
  .dock{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 34px var(--side) var(--side)}.dock figure{height:clamp(64px,12vh,170px)}.dock p{margin-top:.3em}
@@ -287,7 +285,7 @@ figure::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
  .guns .in{grid-template:minmax(0,1fr) auto auto auto minmax(0,.35fr)/minmax(0,1fr);padding-left:var(--pic)}.guns .in>.film{--from:120%;grid-area:auto}.film :is(video,canvas){object-position:50% 0}
  .guns h2{white-space:normal;font-size:var(--h2)}.guns .note{grid-row:4;justify-self:start;text-align:left;padding:calc(var(--u)*2.6) calc(var(--side)*1.3) 0 var(--side)}
  .path{grid-template-columns:minmax(0,1fr);padding-left:calc(var(--side) + 30px);gap:calc(var(--u)*1.1)}.guns .path li{padding:0}.path li::before{left:-30px;top:calc(var(--u)*2 - 8px)}
- .path::before{left:calc(var(--side) + 7px);right:auto;top:calc(var(--u)*2);bottom:calc(var(--u)*2);width:2px;height:auto;background:#f6ecd6b3}.slug{top:auto;bottom:calc(var(--u)*1.1);left:calc(var(--side) + var(--u)*17)}
+ .path::before{left:calc(var(--side) + 7px);right:auto;top:calc(var(--u)*2);bottom:calc(var(--u)*2);width:2px;height:auto;background:#f6ecd6b3}
  .biz .in{grid-template-columns:minmax(0,.85fr) minmax(0,.85fr) minmax(0,1fr) minmax(0,1.3fr)}
  .port .in{grid-template:minmax(0,1fr)/var(--pic) minmax(0,1fr)}
  .dock{grid-template:repeat(4,minmax(0,1fr))/minmax(0,1fr);padding:calc(var(--side)*.8) calc(var(--side)*1.3) calc(var(--side)*.8) calc(var(--side)*.6)}
@@ -342,7 +340,7 @@ figure::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
 <section class="page guns" data-t="Every bullet is simulated"><div class="in">
   <figure class="film" data-n="7.1"><video muted loop playsinline preload="none" poster="img/fight.jpg" src="img/fight.mp4" aria-label="A night shootout in the rain by a café terrace, then the street after it: bodies on the pavement and broken shop windows."></video></figure>
   <h2>Every bullet is simulated</h2>
-  <ol class="path"><li><b>Fired</b></li><li><b>Missed the target</b></li><li><b>Went through a shop window</b></li><li><b>Hit a passer-by</b></li><img class="slug" src="img/bullet.png" alt=""></ol>
+  <ol class="path"><li><b>Fired</b></li><li><b>Missed the target</b></li><li><b>Went through a shop window</b></li><li><b>Hit a passer-by</b></li></ol>
   <p class="note">Every caliber has its own weight. A stray bullet can kill anyone, break glass or hit a car.</p>
 </div></section>
 
