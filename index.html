@@ -155,17 +155,6 @@ footer p{max-width:70em}
 .vig{position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000 55%,#000000a6 118%)}
 
 /* press: what you can do on the left, the morning's front page on the right */
-.press .in{grid-template-columns:minmax(0,44%) minmax(0,1fr)}
-.lede{padding:calc(var(--side)*1.5) calc(var(--side)*.8) calc(var(--side)*.9) var(--side);display:flex;flex-direction:column;justify-content:flex-end}.lede h2{font-size:var(--h2)}
-.sheet{align-self:center;margin:calc(var(--side)*1.15) calc(var(--side)*1.4) calc(var(--side)*.6) 0;padding:calc(var(--u)*1.9) calc(var(--u)*2.8) calc(var(--u)*2.2);background:#e9dfc6;color:#17100d;transform:rotate(1.1deg);box-shadow:0 1.5em 4em #000c;display:grid;gap:calc(var(--u)*1.3)}
-.mast{white-space:nowrap;font:700 clamp(28px,calc(var(--u)*4.5),104px)/1 "UnifrakturCook","Old English Text MT",Georgia,serif;text-align:center}
-.date{display:flex;justify-content:space-between;gap:1em;border-block:2px solid;padding:.4em 0;font:500 clamp(13px,calc(var(--u)*1.1),20px)/1.2 "IBM Plex Mono",ui-monospace,Menlo,monospace}
-.sheet h3{font:400 clamp(34px,calc(var(--u)*5.6),130px)/.9 var(--cond);text-transform:uppercase}
-.story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:calc(var(--u)*2.2)}
-.sheet figure>img{filter:grayscale(1) contrast(1.15);transition:none!important;transform:none!important}
-.deck{font:italic 400 clamp(15px,calc(var(--u)*1.6),28px)/1.3 "PT Serif",Georgia,serif;padding-bottom:.8em}
-.briefs div{border-top:1px solid;padding:calc(var(--u)*.55) 0}
-.briefs b{font-size:clamp(20px,calc(var(--u)*2.3),52px);text-transform:uppercase}.briefs span{display:block;margin-top:.2em;font:400 clamp(13px,calc(var(--u)*1.2),21px)/1.3 "PT Serif",Georgia,serif}
 
 /* motion: transforms, opacity and clip only */
 @media(prefers-reduced-motion:reduce){#intro .line{opacity:1}.veil{opacity:.4}}
@@ -176,9 +165,9 @@ footer p{max-width:70em}
  .js h2{transition:clip-path 1s var(--ease),translate 1s var(--ease);clip-path:inset(-.2em -.1em -.35em)}.js .page:not(.on) h2{clip-path:inset(-.2em -.1em 105%);translate:0 .3em;transition-duration:.2s}
  .js :is(.trio,.biz .in,.dock,.law .in,.looks .in)>figure,.js .dock figure{transition:opacity .9s}.js .page:not(.on) :is(.trio,.biz .in,.dock>div,.law .in,.looks .in)>figure{opacity:0;transition-duration:.2s}
  .js .on :is(.trio,.biz .in)>figure:nth-of-type(2){transition-delay:.1s}.js .on :is(.trio,.biz .in)>figure:nth-of-type(3){transition-delay:.2s}.js .biz.on .in>figure:nth-of-type(4){transition-delay:.3s}.js .biz.on .in>figure:nth-of-type(n+5){transition-delay:.4s}
- .js :is(.count,.runs li,.says li,.route li,.points li,.path li,.note,.foot,.head p,.dock>div,.stmt,.sheet,.after,.biglogo,.stores,footer,.trio figcaption){transition:opacity .6s,translate .9s var(--ease)}
- .js .page:not(.on) :is(.count,.runs li,.says li,.route li,.points li,.path li,.note,.foot,.head p,.dock>div,.stmt,.sheet,.after,.biglogo,.stores,footer,.trio figcaption){opacity:0;translate:0 30px;transition-duration:.2s}
- .js .on :is(.count,.note,.foot,.head p,.stmt,.sheet){transition-delay:.15s}.js .on .after{transition-delay:.3s}.js .on .stores{transition-delay:.25s}.js .on footer{transition-delay:.4s}
+ .js :is(.count,.runs li,.says li,.route li,.points li,.path li,.note,.foot,.head p,.dock>div,.stmt,.after,.biglogo,.stores,footer,.trio figcaption){transition:opacity .6s,translate .9s var(--ease)}
+ .js .page:not(.on) :is(.count,.runs li,.says li,.route li,.points li,.path li,.note,.foot,.head p,.dock>div,.stmt,.after,.biglogo,.stores,footer,.trio figcaption){opacity:0;translate:0 30px;transition-duration:.2s}
+ .js .on :is(.count,.note,.foot,.head p,.stmt){transition-delay:.15s}.js .on .after{transition-delay:.3s}.js .on .stores{transition-delay:.25s}.js .on footer{transition-delay:.4s}
  .js .on :is(.runs,.says,.route,.points,.path,.dock,.trio)>:nth-child(1){transition-delay:.15s}.js .on :is(.runs,.says,.route,.points,.path,.dock,.trio)>:nth-child(2){transition-delay:.23s}.js .on :is(.runs,.says,.route,.points,.path,.dock,.trio)>:nth-child(3){transition-delay:.31s}.js .on :is(.runs,.says,.route,.points,.path,.dock)>:nth-child(4){transition-delay:.39s}.js .on .runs>:nth-child(n+5){transition-delay:.47s}
  #cut{transition:opacity .24s}
 }
@@ -233,9 +222,6 @@ dialog{border:0;color:var(--paper);overscroll-behavior:contain}dialog::backdrop{
  .biz .in{grid-template:repeat(3,minmax(0,1fr)) auto/repeat(2,minmax(0,1fr))}.head{grid-area:4/1/5/3;padding:16px 34px var(--side) var(--side)}.head p{margin-top:.4em}
  figcaption{padding:2.4em 10px 9px}figcaption b{font-size:clamp(26px,calc(var(--u)*4.4),80px)}figcaption span{margin-top:.1em}
  .dock{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 34px var(--side) var(--side)}.dock figure{height:clamp(64px,12vh,170px)}.dock p{margin-top:.3em}
- .press .in{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}.press .in>*{grid-column:1}.lede{display:contents}.lede h2{padding:76px 34px 0 var(--side)}.lede .points{grid-row:3;padding:0 34px var(--side) var(--side);margin-top:0}.press .points li{padding:6px 0}
- .sheet{grid-row:2;align-self:center;margin:10px 34px 12px var(--side);padding:10px 14px 12px;gap:7px;transform:rotate(.8deg)}.mast{font-size:clamp(28px,8.6vw,80px)}.date span:nth-child(2){display:none}
- .story{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px}.deck{padding-bottom:.4em}.briefs div{padding:4px 0}.briefs span{display:none}.briefs b{font-size:clamp(18px,calc(var(--u)*3),44px)}
  .fin{padding:76px 34px 20px var(--side);gap:18px}.store{min-width:38vw}footer{padding:12px 34px var(--side) var(--side)}
  .looks .in{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}.side{padding:18px 34px var(--side) var(--side);gap:14px}.stmt{padding:12px 14px 14px;line-height:1.55}
 }
@@ -291,6 +277,39 @@ figure::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
  .dock{grid-template:repeat(4,minmax(0,1fr))/minmax(0,1fr);padding:calc(var(--side)*.8) calc(var(--side)*1.3) calc(var(--side)*.8) calc(var(--side)*.6)}
  .dock>div{display:flex;align-items:center;gap:calc(var(--u)*1.8);min-height:0}.dock figure{flex:none;height:100%;aspect-ratio:16/9;max-width:50%}.dock p{margin:0}.dock video,.dock video~canvas{object-position:0}
 }
+/* 3 drugs, in two halves: the deal in changing pictures on the left, the corner where it is sold on the right */
+.drugs .in{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) min(32vw,78vh);padding:0;row-gap:calc(var(--u)*2)}
+.drugs h2{font-size:clamp(44px,calc(var(--u)*6.8),160px);padding:calc(var(--side)*1.7) var(--side) 0}
+.drugs .route{padding:0 var(--side) calc(var(--side)*.9)}.drugs .route li{padding-right:calc(var(--u)*1.2)}.drugs .route b{font-size:clamp(26px,calc(var(--u)*3.4),80px);white-space:nowrap}
+.deal{grid-area:1/2/-1/3}.deal :is(video,canvas){object-position:50% 0}
+.deal .says{grid-template-columns:minmax(0,1fr);gap:.55em;margin:0}.deal figcaption{padding-right:calc(var(--side)*.9)}
+.slides{position:relative;margin-inline:var(--side)}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:0 50%;animation:slide 20s infinite}
+.slides img:nth-child(2){animation-delay:-15s}.slides img:nth-child(3){animation-delay:-10s}.slides img:nth-child(4){animation-delay:-5s}.slides:hover img{animation-play-state:paused}
+@keyframes slide{0%,22%{opacity:1}25%,97%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.slides{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:var(--gap)}.slides img{position:static;animation:none}}
+@media(max-aspect-ratio:1/1){
+ .drugs .in{grid-template:auto auto auto auto/minmax(0,1fr);row-gap:18px}.drugs h2{padding:76px 34px 0 var(--side)}
+ .deal figcaption{padding:4em 44px 38px var(--side)}.slides{margin-right:34px;aspect-ratio:16/9}.deal{grid-area:auto;height:100vh;height:100svh}.drugs .route{grid-row:3;padding-right:34px;padding-bottom:0}
+}
+/* 6 press: the top half of four pages of the paper, each with what it does in the game */
+.press .in{grid-template:auto minmax(0,1fr)/auto minmax(0,1fr);align-items:end;gap:calc(var(--u)*2.4) calc(var(--side)*.8);padding:calc(var(--side)*1.7) calc(var(--side)*1.3) calc(var(--side)*.75 + 12px) var(--side)}
+.press h2{font-size:clamp(44px,calc(var(--u)*6.8),160px)}.six{color:var(--dim);padding-bottom:.3em}
+.papers{grid-column:1/3;align-self:stretch;display:grid;grid-template:minmax(0,1fr) auto auto/repeat(4,minmax(0,1fr));gap:0 calc(var(--u)*2.4);min-height:0}
+.papers li{grid-row:span 3;display:grid;grid-template-rows:subgrid;min-height:0}
+.papers img{contain:size;width:100%;height:100%;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
+.papers b{font-size:clamp(28px,calc(var(--u)*3.8),90px);margin-top:.25em}.papers span{margin-top:.35em;color:#efe4c9;line-height:1.28}
+.papers li{transition:opacity .9s}.js .page:not(.on) .papers li{opacity:0;transition-duration:.2s}
+@media(max-aspect-ratio:1/1){
+ .press .in{grid-template:auto auto auto/minmax(0,1fr);gap:10px;padding:76px 34px 40px var(--side)}
+ .papers{grid-column:1;grid-template:none/repeat(2,minmax(0,1fr));gap:0 14px}.papers span{padding-bottom:18px}.papers img{height:auto;aspect-ratio:1/1.05}
+}
+@media(min-aspect-ratio:9/4){
+ .drugs .in{grid-template:auto minmax(0,1fr)/minmax(0,.46fr) minmax(0,1fr) min(28vw,78vh)}
+ .drugs h2{padding-right:0}.drugs .route{grid-area:2/1;grid-template-columns:minmax(0,1fr);align-content:end;gap:calc(var(--u)*1.5);padding-right:0}
+ .drugs .route li{border-width:1px 0 0;padding:calc(var(--u)*1) 0 0}.drugs .route li::after{display:none}
+ .slides{grid-area:1/2/-1/3;margin:calc(var(--side)*.8) calc(var(--side)*.7)}.slides img{object-position:50% 50%}.deal{grid-area:1/3/-1/4}
+}
 </style>
 </head>
 <body>
@@ -309,9 +328,9 @@ figure::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
 </div></section>
 
 <section class="page drugs" data-t="The drug trade"><div class="in">
-  <figure class="bg" data-n="3.1"><img src="img/w-corner.jpg" alt="A street corner at night."></figure>
   <h2>The drug trade</h2>
-  <ul class="says"><li>Addicts start on light drugs and move to harder ones.</li><li>When the money runs out they buy cheaper, harder drugs.</li><li>A cocaine user who loses his job ends up on crack.</li><li>Word about good product spreads, and they leave their dealer for yours.</li></ul>
+  <div class="slides"><img src="img/d-deal.jpg" alt="A phone call with a dealer from another family: a weekly order of marijuana and heroin, and its price."><img src="img/d-map.jpg" alt="A block from above with its number of drug users, and lines showing buyers coming in from other blocks."><img src="img/d-route.jpg" alt="The drugs page of the ledger: the supplier, the driver, the headquarters, the block and the day's take, joined by a line."><img src="img/d-take.jpg" alt="The day's take from all blocks, with a graph of the last seven days."></div>
+  <figure class="deal" data-n="3.1"><video muted loop playsinline preload="none" poster="img/dealer.jpg" src="img/dealer.mp4" aria-label="A dealer leans on a shop front. Buyers walk up one after another, buy and leave."></video><figcaption><ul class="says"><li>Addicts start on light drugs and move to harder ones.</li><li>When the money runs out they buy cheaper, harder drugs.</li><li>A cocaine user who loses his job ends up on crack.</li><li>Word about good product spreads, and they leave their dealer for yours.</li></ul></figcaption></figure>
   <ol class="route"><li><b>Supplier</b><span>Colombian or Mexican</span></li><li><b>Pickup</b><span>by ship, or by car across the border</span></li><li><b>Stash and lab</b><span>store it and cook it</span></li><li><b>Street</b><span>every block gets its own supply</span></li></ol>
 </div></section>
 
@@ -329,12 +348,9 @@ figure::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
 </div></section>
 
 <section class="page press" data-t="Reporters and the press"><div class="in">
-  <div class="lede"><h2>Reporters and the press</h2>
-  <ul class="points"><li>Reporters walk the city and photograph what they find.</li><li>The morning paper is on sale at six.</li><li>Pay the editor to keep your name out.</li><li>Threaten a reporter and his photo is pulled.</li></ul></div>
-  <div class="sheet"><p class="mast">The Evening Trumpet</p><p class="date"><span>Monday, January 5, 1987</span><span>City edition</span><span>25¢</span></p>
-  <h3>Two shot dead downtown</h3>
-  <div class="story"><figure class="" data-n="6.1"><img src="img/n-fire2.jpg" alt="A burning corner shop with a fire engine."></figure><div><p class="deck">Witnesses name a family. Police step up patrols in the quarter.</p>
-  <div class="briefs"><div><b>Faces in print</b><span>Police and rivals learn every face the paper prints.</span></div><div><b>Five days of heat</b><span>A family named in a story is policed harder for five days.</span></div><div><b>Extra edition</b><span>A dead boss, policeman or reporter brings out an extra.</span></div></div></div></div></div>
+  <h2>Reporters and the press</h2>
+  <p class="six">The morning paper is on sale at six.</p>
+  <ul class="papers"><li><img src="img/p-front.jpg" alt="The front page of The Evening Trumpet: Gang war erupts in the city; 5 dead."><b>The news</b><span>Reporters walk the city and photograph what they find. Pay the editor to keep your name out, or threaten the reporter and his photo is pulled.</span></li><li><img src="img/p-ads.jpg" alt="The classifieds page: a cook wanted, workers wanted, a demolition man, hostesses."><b>Classifieds</b><span>Advertise for workers or for a specialist. Promote your own shop, or buy one that is up for sale.</span></li><li><img src="img/p-obits.jpg" alt="The obituaries page, with portraits of the dead, funeral notices and an ad for a funeral home."><b>Obituaries</b><span>The people killed in the city, by name and with their pictures. After a quiet night there are no notices.</span></li><li><img src="img/p-stars.jpg" alt="The stars page: twelve signs, each with the name of a family and how its week went."><b>The stars</b><span>Every family has a sign, and its horoscope says how the week went. Superstitious men take theirs to heart.</span></li></ul>
 </div></section>
 
 <section class="page guns" data-t="Every bullet is simulated"><div class="in">
