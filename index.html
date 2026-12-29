@@ -284,9 +284,9 @@ figure::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
 .deal{grid-area:1/2/-1/3}.deal :is(video,canvas){object-position:50% 0}
 .deal .says{grid-template-columns:minmax(0,1fr);gap:.55em;margin:0}.deal figcaption{padding-right:calc(var(--side)*.9)}
 .slides{position:relative;margin-inline:var(--side)}
-.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:0 50%;animation:slide 20s infinite}
-.slides img:nth-child(2){animation-delay:-15s}.slides img:nth-child(3){animation-delay:-10s}.slides img:nth-child(4){animation-delay:-5s}.slides:hover img{animation-play-state:paused}
-@keyframes slide{0%,22%{opacity:1}25%,97%{opacity:0}100%{opacity:1}}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:0 50%;animation:slide 15s infinite}
+.slides img:nth-child(2){animation-delay:-10s}.slides img:nth-child(3){animation-delay:-5s}.slides:hover img{animation-play-state:paused}
+@keyframes slide{0%,30%{opacity:1}33.3%,96.7%{opacity:0}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.slides{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:var(--gap)}.slides img{position:static;animation:none}}
 @media(max-aspect-ratio:1/1){
  .drugs .in{grid-template:auto auto auto auto/minmax(0,1fr);row-gap:18px}.drugs h2{padding:76px 34px 0 var(--side)}
@@ -329,7 +329,7 @@ figure::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
 
 <section class="page drugs" data-t="The drug trade"><div class="in">
   <h2>The drug trade</h2>
-  <div class="slides"><img src="img/d-deal.jpg" alt="A phone call with a dealer from another family: a weekly order of marijuana and heroin, and its price."><img src="img/d-map.jpg" alt="A block from above with its number of drug users, and lines showing buyers coming in from other blocks."><img src="img/d-route.jpg" alt="The drugs page of the ledger: the supplier, the driver, the headquarters, the block and the day's take, joined by a line."><img src="img/d-take.jpg" alt="The day's take from all blocks, with a graph of the last seven days."></div>
+  <div class="slides"><img src="img/d-deal.jpg" alt="A phone call with a dealer from another family: a weekly order of marijuana and heroin, and its price."><img src="img/d-map.jpg" alt="A block from above with its number of drug users, and lines showing buyers coming in from other blocks."><img src="img/d-route.jpg" alt="The drugs page of the ledger: the supplier, the driver, the headquarters, the block and the day's take, joined by a line."></div>
   <figure class="deal" data-n="3.1"><video muted loop playsinline preload="none" poster="img/dealer.jpg" src="img/dealer.mp4" aria-label="A dealer leans on a shop front. Buyers walk up one after another, buy and leave."></video><figcaption><ul class="says"><li>Addicts start on light drugs and move to harder ones.</li><li>When the money runs out they buy cheaper, harder drugs.</li><li>A cocaine user who loses his job ends up on crack.</li><li>Word about good product spreads, and they leave their dealer for yours.</li></ul></figcaption></figure>
   <ol class="route"><li><b>Supplier</b><span>Colombian or Mexican</span></li><li><b>Pickup</b><span>by ship, or by car across the border</span></li><li><b>Stash and lab</b><span>store it and cook it</span></li><li><b>Street</b><span>every block gets its own supply</span></li></ol>
 </div></section>
