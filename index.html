@@ -85,7 +85,7 @@ figure::before{content:attr(data-n);display:none;position:absolute;z-index:3;top
 .ways .in{grid-template-rows:minmax(0,1fr) auto}
 .ways h2{z-index:4}
 .ways h2{position:absolute;z-index:4;top:calc(var(--side)*1.9);left:var(--side);pointer-events:none}
-.trio{display:flex;gap:var(--gap);min-height:0}.trio figure{flex:1 1 0;transition:flex-grow .7s var(--ease)}
+.trio{display:flex;gap:var(--gap);min-height:0}.trio figure{flex:1 1 0;transition:flex-grow .7s var(--ease)}.trio video,.trio video~canvas{object-position:40% 50%}
 @media(hover:hover){.trio figure:hover{flex-grow:1.5}}
 .trio figcaption{padding:6em calc(var(--side)*.7) calc(var(--side)*.7)}.trio figcaption b{font-size:clamp(38px,calc(var(--u)*6),140px);white-space:nowrap}.trio span{max-width:17em}
 .foot{padding:calc(var(--side)*.42) var(--side);background:var(--sign);color:var(--ink);font:400 var(--h3)/1 var(--cond)}
@@ -289,7 +289,7 @@ figure::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
 
 <section class="page ways" data-t="Play it your way"><div class="in">
   <h2>Play it your way</h2>
-  <div class="trio"><figure class="" data-n="2.1"><img src="img/c-bank.jpg" alt="A bank building on a downtown corner."><figcaption><b>Stick-up crew</b><span>Rob dealers, bag men, shops and banks. Hold no territory.</span></figcaption></figure><figure class="" data-n="2.2"><img src="img/c-dusk.jpg" alt="A row of shops at dusk."><figcaption><b>Stay unknown</b><span>Declare no war. Nobody knows who you are.</span></figcaption></figure><figure class="" data-n="2.3"><img src="img/n-dusk.jpg" alt="A street of shops at dusk."><figcaption><b>Run the city</b><span>Take it block by block, in the open.</span></figcaption></figure></div>
+  <div class="trio"><figure class="" data-n="2.1"><img src="img/c-bank.jpg" alt="A bank building on a downtown corner."><figcaption><b>Stick-up crew</b><span>Rob dealers, bag men, shops and banks. Hold no territory.</span></figcaption></figure><figure class="" data-n="2.2"><img src="img/c-dusk.jpg" alt="A row of shops at dusk."><figcaption><b>Stay unknown</b><span>Declare no war. Nobody knows who you are.</span></figcaption></figure><figure class="" data-n="2.3"><video muted loop playsinline preload="none" poster="img/driveby.jpg" src="img/driveby.mp4" aria-label="A drive-by at night: a car slows by a corner shop, shots are fired, and it drives off."></video><figcaption><b>Run the city</b><span>Take it block by block, in the open.</span></figcaption></figure></div>
   <p class="foot">At the start nobody knows who runs what. You have to find out.</p>
 </div></section>
 
