@@ -337,7 +337,7 @@ figure::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
 
 <section class="page port" data-t="The harbor"><div class="in">
   <figure class="lead" data-n="9.1"><video muted loop playsinline preload="none" poster="img/harbor.jpg" src="img/harbor.mp4" aria-label="A container ship at the quay under three red cranes unloading it, seen from above."></video><h2>The harbor</h2></figure>
-  <div class="dock"><div><figure class="" data-n="9.2"><video muted loop playsinline preload="none" poster="img/c-ship.jpg" src="img/c-ship.mp4" aria-label="Two tugboats on the water off the harbor."></video></figure><p>Ships come in and unload at the quay.</p></div><div><figure class="" data-n="9.3"><img style="object-position:top" src="img/union.jpg" alt="The harbor company card in the game: the four union men, and a gate shut to us."></figure><p>The union controls the gate.</p></div><div><figure class="" data-n="9.4"><img src="img/c-yard.jpg" alt="An industrial yard with storage tanks and a truck."></figure><p>Trucks carry the goods to the factories.</p></div><div><figure class="" data-n="9.5"><img src="img/c-truck.jpg" alt="A box truck crossing a junction."></figure><p>Pay the union, hijack a truck or rob a yard.</p></div></div>
+  <div class="dock"><div><figure class="" data-n="9.2"><video muted loop playsinline preload="none" poster="img/tugs.jpg" src="img/c-ship.mp4" aria-label="Two tugboats on the water off the harbor."></video></figure><p>Ships come in and unload at the quay.</p></div><div><figure class="" data-n="9.3"><img style="object-position:top" src="img/union.jpg" alt="The harbor company card in the game: the four union men, and a gate shut to us."></figure><p>The union controls the gate.</p></div><div><figure class="" data-n="9.4"><img src="img/c-yard.jpg" alt="An industrial yard with storage tanks and a truck."></figure><p>Trucks carry the goods to the factories.</p></div><div><figure class="" data-n="9.5"><img src="img/c-truck.jpg" alt="A box truck crossing a junction."></figure><p>Pay the union, hijack a truck or rob a yard.</p></div></div>
 </div></section>
 
 <section class="page end" data-t="Coming soon"><div class="in">
@@ -492,8 +492,22 @@ requestAnimationFrame(blur);
 const near=new IntersectionObserver(es=>es.forEach(e=>{const s=soft.find(s=>s.m===e.target);if(s)s.on=e.isIntersecting}));
 soft.forEach(s=>near.observe(s.m));
 
-const see=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!still.matches?e.target.play().catch(()=>{}):e.target.pause()));
+// a clip starts from its first frame once the page has come to rest, keeps running while the page slides away,
+// and is wound back when it is out of sight. A page that only touches the edge of the screen does not count as seen.
+const seen=new Set();let rest=0;
+function arrive(){
+  const p=pages[now];
+  if(still.matches||(Math.abs(box.scrollTop-p.offsetTop)>2&&p.offsetHeight<=box.clientHeight+4))return;
+  for(const v of p.querySelectorAll('video'))if(seen.has(v))v.play().catch(()=>{});
+  for(const q of[pages[now+1],pages[now-1]])if(q)for(const v of q.querySelectorAll('video'))v.preload='auto';
+}
+const settle=()=>{clearTimeout(rest);rest=setTimeout(arrive,100)};
+box.addEventListener('scroll',settle,{passive:true});
+const see=new IntersectionObserver(es=>{for(const{target:v,intersectionRatio:r}of es){
+  if(r>=.01){seen.add(v);if(still.matches)v.pause()}else{seen.delete(v);v.pause();if(v.currentTime)v.currentTime=0}
+}settle()},{threshold:.01});
 document.querySelectorAll('video').forEach(v=>see.observe(v));
+soft.forEach(s=>s.m.addEventListener('seeked',()=>s.draw(s.m)));
 }
 </script>
 </body>
